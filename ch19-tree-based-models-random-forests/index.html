@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
  <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=d21e637d14faaebfc6f49507d86474fe">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=2b1f0ecafb900be3f2fef4dda5e0efb9">
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>
@@ -1003,31 +1003,26 @@ Test R&sup2;:  0.6161</pre></div></div></div></div>
      </h2>
      <div class="content">
         <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Why does averaging 1,000 trees not drive the variance to zero?</p>
-      <div style="background: #f0f4f8; padding: 25px; border-radius: 12px; text-align: center;">
-       <p style="font-size: 22pt;">
-        $$\text{Var}(\bar{f}) = \underbrace{\rho\sigma^2}_{\text{FLOOR}} + \underbrace{\frac{1-\rho}{B}\sigma^2}_{\text{shrinks with B}}$$
-       </p>
-      </div>
-      <p style="font-size: 14pt; margin: 10px 0 0; text-align: center;">\(\rho\): how alike two trees&rsquo; predictions are &nbsp;&middot;&nbsp; \(\sigma^2\): one tree&rsquo;s variance &nbsp;&middot;&nbsp; \(B\): the number of trees</p>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 14px;">
-       <div class="fragment fade-up" data-fragment-index="1" style="background: #ffebee; padding: 15px; border-radius: 8px;">
-        <p style="font-size: 14pt;">
-         <strong>
-          First term \(\rho\sigma^2\):
-         </strong>
-         Stays no matter how many trees. This is the floor.
-        </p>
+      <div style="display: grid; grid-template-columns: 1fr 1.13fr; gap: 18px; align-items: start;">
+       <div>
+        <div style="background: #f0f4f8; padding: 10px 8px; border-radius: 12px; text-align: center;">
+         <p style="font-size: 18pt; margin: 0;">$$\text{Var}(\bar{f}) = \underbrace{\rho\sigma^2}_{\text{FLOOR}} + \underbrace{\frac{1-\rho}{B}\sigma^2}_{\text{shrinks with B}}$$</p>
+        </div>
+        <p style="font-size: 13pt; margin: 8px 0 0; line-height: 1.45;">\(\rho\): how alike two trees&rsquo; predictions are &middot; \(\sigma^2\): one tree&rsquo;s variance &middot; \(B\): the number of trees</p>
+        <div class="fragment fade-up" data-fragment-index="1" style="background: #ffebee; padding: 10px 14px; border-radius: 8px; margin-top: 10px;"><p style="font-size: 14pt; margin: 0;"><strong>First term \(\rho\sigma^2\):</strong> stays no matter how many trees. This is the floor.</p></div>
+        <div class="fragment fade-up" data-fragment-index="2" style="background: #e8f5e9; padding: 10px 14px; border-radius: 8px; margin-top: 8px;"><p style="font-size: 14pt; margin: 0;"><strong>Second term:</strong> shrinks toward 0 as \(B\) grows. This is the averaging benefit.</p></div>
        </div>
-       <div class="fragment fade-up" data-fragment-index="2" style="background: #e8f5e9; padding: 15px; border-radius: 8px;">
-        <p style="font-size: 14pt;">
-         <strong>
-          Second term:
-         </strong>
-         Shrinks toward 0 as B &rarr; &infin;. This is the averaging benefit.
-        </p>
+       <div class="mathjax_ignore tex2jax_ignore" id="t19v-floor">
+        <svg viewBox="0 0 560 350" width="100%" role="img" aria-label="Variance of the average against the number of trees on a log scale, falling from 0.50 at one tree toward a floor of 0.425, with a marker at the slider's number of trees" style="display:block;font-family:inherit"></svg>
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 2px;">
+         <span style="font-size: 13pt; color: var(--muted-color); white-space: nowrap;">trees B</span>
+         <input type="range" min="0" max="3" step="0.01" value="0" style="flex: 1 1 auto;" aria-label="number of trees" onkeydown="event.stopPropagation()">
+         <span class="t19v-floor-b" style="font-size: 14pt; font-weight: 700; min-width: 3.2em;"></span>
+        </div>
+        <p class="t19v-floor-out" style="font-size: 13.5pt; line-height: 1.45; margin: 4px 0 0;"></p>
        </div>
       </div>
-      <p class="fragment fade-up" data-fragment-index="3" style="font-size: 16pt; margin-top: 15px; text-align: center; font-weight: bold;">
+      <p class="fragment fade-up" data-fragment-index="3" style="font-size: 16pt; margin-top: 10px; text-align: center; font-weight: bold;">
        With &sigma;&sup2; fixed, the only way lower is to reduce &rho;. How?
       </p>
      </div>
@@ -1223,9 +1218,14 @@ Test R&sup2;:  0.6161</pre></div></div></div></div>
          Same number of trees; only &rho; changes, 0.85 to 0.40. Both values are illustrations, not measured.
         </p>
        </div>
-       <div style="position: relative; height: 350px; min-width: 0;">
-        <canvas id="correlationFloorChart">
-        </canvas>
+       <div class="mathjax_ignore tex2jax_ignore" id="t19v-rho" style="min-width: 0;">
+        <svg viewBox="0 0 560 356" width="100%" role="img" aria-label="Stacked bars of the variance of the average at 100 trees: bagging at rho 0.85 is 0.426, a random forest at rho 0.40 is 0.203, and a third bar follows the slider's rho" style="display:block;font-family:inherit"></svg>
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 2px;">
+         <span style="font-size: 13pt; color: var(--muted-color); white-space: nowrap;">try &rho;</span>
+         <input type="range" min="0" max="0.95" step="0.05" value="0.6" style="flex: 1 1 auto;" aria-label="rho" onkeydown="event.stopPropagation()">
+         <span class="t19v-rho-r" style="font-size: 14pt; font-weight: 700; min-width: 3em;"></span>
+        </div>
+        <p class="t19v-rho-out" style="font-size: 13.5pt; line-height: 1.45; margin: 4px 0 0;"></p>
        </div>
       </div>
      </div>
@@ -1312,10 +1312,16 @@ rf.fit(X_train, y_train)
       <h2>When the Simpler Model Is the Right Call</h2>
       <div class="content">
         <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> When would you still choose the simpler model?</p>
-        <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 12px;">
-          <div class="fragment fade-up" data-fragment-index="1" style="background: #f0f5f8; border-left: 4px solid var(--secondary-color); padding: 16px 22px; border-radius: 0 8px 8px 0;"><p style="font-size: 17pt; margin: 0; line-height: 1.5;"><strong>Accuracy.</strong> Lab 19, same held-out rows: ridge R&sup2; 0.58, random forest 0.80. The forest predicts better.</p></div>
-          <div class="fragment fade-up" data-fragment-index="2" style="background: #f0f5f8; border-left: 4px solid var(--secondary-color); padding: 16px 22px; border-radius: 0 8px 8px 0;"><p style="font-size: 17pt; margin: 0; line-height: 1.5;"><strong>Reading the model.</strong> Ridge gives you 8 coefficients you can read out to a regulator. The forest averages 100 unrestricted trees, and one unrestricted tree on these rows already has 15,870 leaves.</p></div>
-          <div class="fragment fade-up" data-fragment-index="3" style="background: #f0f5f8; border-left: 4px solid var(--danger-color); padding: 16px 22px; border-radius: 0 8px 8px 0;"><p style="font-size: 17pt; margin: 0; line-height: 1.5;"><strong>The call.</strong> Where each decision must be explained (credit, lending), the readable model can be worth the lost accuracy.</p></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; margin-top: 8px;">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="fragment fade-up" data-fragment-index="1" style="background: #f0f5f8; border-left: 4px solid var(--secondary-color); padding: 12px 18px; border-radius: 0 8px 8px 0;"><p style="font-size: 15pt; margin: 0; line-height: 1.45;"><strong>Accuracy.</strong> Lab 19, same held-out rows: ridge R&sup2; 0.58, random forest 0.80. The forest predicts better.</p></div>
+          <div class="fragment fade-up" data-fragment-index="2" style="background: #f0f5f8; border-left: 4px solid var(--secondary-color); padding: 12px 18px; border-radius: 0 8px 8px 0;"><p style="font-size: 15pt; margin: 0; line-height: 1.45;"><strong>Reading the model.</strong> Ridge gives you 8 coefficients you can read out to a regulator. The forest averages 100 unrestricted trees, and one unrestricted tree on these rows already has 15,870 leaves.</p></div>
+          <div class="fragment fade-up" data-fragment-index="3" style="background: #f0f5f8; border-left: 4px solid var(--danger-color); padding: 12px 18px; border-radius: 0 8px 8px 0;"><p style="font-size: 15pt; margin: 0; line-height: 1.45;"><strong>The call.</strong> Where each decision must be explained (credit, lending), the readable model can be worth the lost accuracy.</p></div>
+          </div>
+          <div class="mathjax_ignore tex2jax_ignore" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="fragment fade-up" data-fragment-index="1"><svg viewBox="0 0 470 122" width="100%" role="img" aria-label="Held-out R squared in Lab 19: ridge 0.58, random forest 0.80" style="display:block;font-family:inherit"><text x="0" y="18" font-size="15" font-weight="700" fill="#2D2D2D">Held-out R&#178;, Lab 19 (4,128 test rows).</text><text x="112" y="50" font-size="15" text-anchor="end" fill="#2D2D2D">ridge</text><rect x="122" y="30" width="300" height="28" rx="4" fill="#F1EDE8"/><rect x="122" y="30" width="172.8" height="28" rx="4" fill="#6B8BA4"/><text x="302.8" y="50" font-size="16" font-weight="700" fill="#2D2D2D">0.58</text><text x="112" y="90" font-size="15" text-anchor="end" fill="#2D2D2D">random forest</text><rect x="122" y="70" width="300" height="28" rx="4" fill="#F1EDE8"/><rect x="122" y="70" width="241.3" height="28" rx="4" fill="#A23B72"/><text x="371.3" y="90" font-size="16" font-weight="700" fill="#2D2D2D">0.80</text><text x="122" y="116" font-size="12" fill="#8C8580">0</text><text x="422" y="116" font-size="12" text-anchor="end" fill="#8C8580">1 = every price predicted exactly</text></svg></div>
+            <div class="fragment fade-up" data-fragment-index="2"><svg viewBox="0 0 470 206" width="100%" role="img" aria-label="Ridge: eight named coefficients, one per feature. Random forest: a grid of 100 trees, each with thousands of leaves" style="display:block;font-family:inherit"><text x="0" y="16" font-size="15" font-weight="700" fill="#2D2D2D">What each model gives you to read.</text><text x="0" y="40" font-size="14" font-weight="700" fill="#6B8BA4">Ridge: 8 numbers</text><text x="250" y="40" font-size="14" font-weight="700" fill="#A23B72">Forest: 100 trees</text><rect x="0" y="48" width="200" height="15" rx="3" fill="#f0f5f8"/><text x="8" y="60" font-size="12.5" fill="#2D2D2D">MedInc</text><text x="192" y="60" font-size="13" text-anchor="end" fill="#6B8BA4">&#946;</text><rect x="0" y="66" width="200" height="15" rx="3" fill="#f0f5f8"/><text x="8" y="78" font-size="12.5" fill="#2D2D2D">HouseAge</text><text x="192" y="78" font-size="13" text-anchor="end" fill="#6B8BA4">&#946;</text><rect x="0" y="84" width="200" height="15" rx="3" fill="#f0f5f8"/><text x="8" y="96" font-size="12.5" fill="#2D2D2D">AveRooms</text><text x="192" y="96" font-size="13" text-anchor="end" fill="#6B8BA4">&#946;</text><rect x="0" y="102" width="200" height="15" rx="3" fill="#f0f5f8"/><text x="8" y="114" font-size="12.5" fill="#2D2D2D">AveBedrms</text><text x="192" y="114" font-size="13" text-anchor="end" fill="#6B8BA4">&#946;</text><rect x="0" y="120" width="200" height="15" rx="3" fill="#f0f5f8"/><text x="8" y="132" font-size="12.5" fill="#2D2D2D">Population</text><text x="192" y="132" font-size="13" text-anchor="end" fill="#6B8BA4">&#946;</text><rect x="0" y="138" width="200" height="15" rx="3" fill="#f0f5f8"/><text x="8" y="150" font-size="12.5" fill="#2D2D2D">AveOccup</text><text x="192" y="150" font-size="13" text-anchor="end" fill="#6B8BA4">&#946;</text><rect x="0" y="156" width="200" height="15" rx="3" fill="#f0f5f8"/><text x="8" y="168" font-size="12.5" fill="#2D2D2D">Latitude</text><text x="192" y="168" font-size="13" text-anchor="end" fill="#6B8BA4">&#946;</text><rect x="0" y="174" width="200" height="15" rx="3" fill="#f0f5f8"/><text x="8" y="186" font-size="12.5" fill="#2D2D2D">Longitude</text><text x="192" y="186" font-size="13" text-anchor="end" fill="#6B8BA4">&#946;</text><path d="M262 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 50.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M262 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 64.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M262 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 79.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M262 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 93.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M262 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 108.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M262 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 122.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M262 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 137.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M262 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 151.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M262 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 166.0 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M262 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M281 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M300 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M319 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M338 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M357 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M376 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M395 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M414 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><path d="M433 180.5 l-5 9 h10 z" fill="#A23B72" fill-opacity="0.55"/><text x="250" y="200" font-size="13" fill="#2D2D2D">one unrestricted tree: 15,870 leaves</text></svg></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1501,7 +1507,22 @@ print(f<span class="t-str">"Test R&sup2;: {r2_score(y_test, rf.predict(X_test)):
        <p style="font-size: 15pt; line-height: 1.6;">Importance measures what helps the model <strong>predict</strong>. A and C read prediction as cause; D mixes up importance with how confident the model is.</p>
        <div style="background: #FDEDEC; border-left: 4px solid var(--danger-color); padding: 14px 20px; border-radius: 0 8px 8px 0; margin-top: 14px;">
         <p style="font-size: 15pt; margin: 0;"><strong>Neither importance is causal.</strong> Both answer &ldquo;what is this model leaning on?&rdquo;, never &ldquo;what would change the outcome if we intervened?&rdquo;</p>
-        <p style="font-size: 15pt; margin: 8px 0 0;"><strong>The bank:</strong> many credit inquiries signal money trouble that is already there. Stopping the applications hides the signal; it does not make anyone less likely to default. Using inquiries to <em>flag</em> borrowers early, and offer help, is fine: that is prediction.</p>
+        <div style="display: grid; grid-template-columns: 1fr 250px; gap: 16px; align-items: center;"><p style="font-size: 15pt; margin: 8px 0 0;"><strong>The bank:</strong> many credit inquiries signal money trouble that is already there. Stopping the applications hides the signal; it does not make anyone less likely to default. Using inquiries to <em>flag</em> borrowers early, and offer help, is fine: that is prediction.</p><div class="mathjax_ignore tex2jax_ignore"><svg viewBox="0 0 330 170" width="100%" role="img" aria-label="Money trouble, not in the data, causes both many credit inquiries and default. The arrow from inquiries to default is crossed out" style="display:block;font-family:inherit">
+<defs><marker id="t19v-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2D2D2D"/></marker>
+<marker id="t19v-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B9B1A8"/></marker></defs>
+<rect x="95" y="4" width="140" height="46" rx="10" fill="#fff" stroke="#A85C5C" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="165" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#2D2D2D">money trouble</text>
+<text x="165" y="42" font-size="12" text-anchor="middle" fill="#8C8580">not in the data</text>
+<rect x="2" y="112" width="130" height="46" rx="10" fill="#f0f5f8" stroke="#6B8BA4" stroke-width="2"/>
+<text x="67" y="130" font-size="14" text-anchor="middle" fill="#2D2D2D">many credit</text>
+<text x="67" y="152" font-size="14" text-anchor="middle" fill="#2D2D2D">inquiries</text>
+<rect x="198" y="112" width="130" height="46" rx="10" fill="#f0f5f8" stroke="#6B8BA4" stroke-width="2"/>
+<text x="263" y="140" font-size="14" text-anchor="middle" fill="#2D2D2D">default</text>
+<line x1="135" y1="52" x2="88" y2="108" stroke="#2D2D2D" stroke-width="2" marker-end="url(#t19v-ah)"/>
+<line x1="195" y1="52" x2="242" y2="108" stroke="#2D2D2D" stroke-width="2" marker-end="url(#t19v-ah)"/>
+<line x1="136" y1="135" x2="192" y2="135" stroke="#B9B1A8" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#t19v-ag)"/>
+<text x="164" y="129" font-size="18" font-weight="700" text-anchor="middle" fill="#A85C5C">&#215;</text>
+</svg><p style="font-size: 11.5pt; color: var(--muted-color); margin: 2px 0 0; text-align: center;">A common cause, as in Topic 10&rsquo;s DAGs.</p></div></div>
        </div>
       </div>
      </section>
@@ -1629,52 +1650,6 @@ print(f<span class="t-str">"Test R&sup2;: {r2_score(y_test, rf.predict(X_test)):
         setTimeout(() => { initialized = true; initFn(); }, 300);
       }
     }
-
-    /* --- Correlation Floor Comparison --- */
-    initChartOnSlide('rf-numerical', () => {
-      const ctx = document.getElementById('correlationFloorChart');
-      if (!ctx) return;
-      new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: ['Bagging (ρ = 0.85)', 'Random Forest (ρ = 0.40)'],
-          datasets: [
-            {
-              label: 'Correlation Floor (ρσ²)',
-              data: [0.425, 0.200],
-              backgroundColor: ['rgba(168, 92, 92, 0.7)', 'rgba(168, 92, 92, 0.35)'],
-              borderRadius: 4
-            },
-            {
-              label: 'Averaging Benefit ((1-ρ)/B · σ²)',
-              data: [0.001, 0.003],
-              backgroundColor: ['rgba(107, 139, 164, 0.7)', 'rgba(107, 139, 164, 0.7)'],
-              borderRadius: 4
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 12, usePointStyle: true } },
-            title: { display: true, text: 'Variance Decomposition: Bagging vs Random Forest', font: { size: 14, weight: '600' }, padding: { bottom: 10 } },
-            tooltip: { callbacks: { label: (c) => c.dataset.label + ': ' + c.raw.toFixed(3) } }
-          },
-          scales: {
-            x: { grid: { display: false }, stacked: true, ticks: { font: { size: 13 } } },
-            y: {
-              stacked: true,
-              title: { display: true, text: 'Ensemble Variance', font: { size: 12, weight: '500' } },
-              min: 0, max: 0.5,
-              grid: { color: 'rgba(213, 206, 199, 0.25)', drawBorder: false },
-              ticks: { font: { size: 11 } }
-            }
-          },
-          animation: isExport ? false : { duration: 800 }
-        }
-      });
-    });
 
     /* --- RF vs Baselines --- */
     initChartOnSlide('rf-code-results', () => {
@@ -1809,6 +1784,80 @@ print(f<span class="t-str">"Test R&sup2;: {r2_score(y_test, rf.predict(X_test)):
     document.querySelectorAll(".poll-grid").forEach(function(g){var pid=g.dataset.pollId;g.querySelectorAll(".poll-option").forEach(function(o){o.addEventListener("click",function(){var go=function(){vote(pid,o.dataset.choice);};if(window.Poll){Poll.ready(pid,go);}else{go();}});});if(!g.parentNode.querySelector(".poll-vote-count")){var ce=document.createElement("div");ce.className="poll-vote-count";ce.dataset.pollId=pid;g.parentNode.insertBefore(ce,g.nextSibling);}fetchR(pid);setInterval(function(){if(document.hidden)return;var s=g.closest("section");if(s&&!s.classList.contains("present"))return;fetchR(pid);},2000);});
   })();
   </script>
+<script>
+/* Topic 19 (5200): the correlation-floor B slider and the rf-numerical rho slider, both on
+   Var = rho*s2 + (1 - rho)*s2/B (tools/t19_visuals_5200.py). Illustration values, no network. */
+(function () {
+  var D = {"s2": 0.5, "rhoBag": 0.85, "rhoRF": 0.4, "B": 100}, NS = "http://www.w3.org/2000/svg";
+  function V(rho, b) { return rho * D.s2 + (1 - rho) * D.s2 / b; }
+  function mk(svg) { return function (n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; }; }
+  var f = document.getElementById("t19v-floor");
+  if (f) {
+    var svg = f.querySelector("svg"), el = mk(svg), inp = f.querySelector('input[type="range"]');
+    var bOut = f.querySelector(".t19v-floor-b"), out = f.querySelector(".t19v-floor-out"), rho = D.rhoBag;
+    var L = 64, R = 526, T = 40, Bm = 272, X = function (b) { return L + (R - L) * Math.log10(b) / 3; }, Y = function (v) { return Bm - (Bm - T) * v / 0.5; };
+    el("text", { x: 0, y: 18, "font-size": 16, "font-weight": 700, fill: "#2D2D2D" }, "More trees stop at the floor.");
+    [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(function (v) {
+      el("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: "#ECE8E1" });
+      el("text", { x: L - 8, y: Y(v) + 5, "text-anchor": "end", "font-size": 13, fill: "#6B645E" }, v === 0 ? "0" : v.toFixed(1));
+    });
+    [1, 10, 100, 1000].forEach(function (b) { el("text", { x: X(b), y: Bm + 18, "text-anchor": "middle", "font-size": 13, fill: "#6B645E" }, b.toLocaleString("en-US")); });
+    el("text", { x: (L + R) / 2, y: Bm + 38, "text-anchor": "middle", "font-size": 13, fill: "#3A3632" }, "number of trees B (log scale)");
+    el("text", { x: 14, y: (T + Bm) / 2, "text-anchor": "middle", "font-size": 13, fill: "#3A3632", transform: "rotate(-90 14 " + (T + Bm) / 2 + ")" }, "variance of the average");
+    var pts = []; for (var i = 0; i <= 300; i++) { var b = Math.pow(10, i / 100); pts.push(X(b).toFixed(1) + " " + Y(V(rho, b)).toFixed(1)); }
+    el("path", { d: "M" + pts.join(" L") + " L" + X(1000) + " " + Y(rho * D.s2) + " L" + X(1) + " " + Y(rho * D.s2) + "Z", fill: "#6A8E6B", "fill-opacity": 0.22 });
+    el("rect", { x: L, y: Y(rho * D.s2), width: R - L, height: Bm - Y(rho * D.s2), fill: "#A85C5C", "fill-opacity": 0.12 });
+    el("line", { x1: L, x2: R, y1: Y(rho * D.s2), y2: Y(rho * D.s2), stroke: "#A85C5C", "stroke-width": 2, "stroke-dasharray": "6 4" });
+    el("path", { d: "M" + pts.join(" L"), fill: "none", stroke: "#2D2D2D", "stroke-width": 2.5 });
+    el("text", { x: X(30), y: Y(rho * D.s2) + 40, "font-size": 14, "font-weight": 700, fill: "#A85C5C" }, "floor \u03c1\u03c3\u00b2 = " + (rho * D.s2).toFixed(3) + ": stays");
+    el("text", { x: X(4), y: Y(0.465), "font-size": 13, fill: "#4E6E4F" }, "shrinks with B");
+    el("text", { x: 0, y: 346, "font-size": 11.5, fill: "#8C8580" }, "Illustration: \u03c3\u00b2 = 0.50, \u03c1 = 0.85 (page 29's bagging values). Not measured.");
+    var vline = el("line", { stroke: "#2D2D2D", "stroke-dasharray": "3 4", "stroke-width": 1.2 }), dot = el("circle", { r: 7, fill: "#fff", stroke: "#2D2D2D", "stroke-width": 3 });
+    var show = function () {
+      var b = Math.round(Math.pow(10, +inp.value)), v = V(rho, b), sh = v - rho * D.s2;
+      dot.setAttribute("cx", X(b)); dot.setAttribute("cy", Y(v));
+      vline.setAttribute("x1", X(b)); vline.setAttribute("x2", X(b)); vline.setAttribute("y1", Bm); vline.setAttribute("y2", Y(v));
+      bOut.textContent = b.toLocaleString("en-US");
+      out.innerHTML = "B = " + b.toLocaleString("en-US") + ": floor <strong>" + (rho * D.s2).toFixed(3) + "</strong> + shrinking part " + sh.toFixed(5) + " = <strong>" + v.toFixed(5) + "</strong>";
+    };
+    inp.addEventListener("input", show); show();
+  }
+  var r = document.getElementById("t19v-rho");
+  if (r) {
+    var svg2 = r.querySelector("svg"), e2 = mk(svg2), inp2 = r.querySelector('input[type="range"]');
+    var rOut = r.querySelector(".t19v-rho-r"), out2 = r.querySelector(".t19v-rho-out");
+    var L2 = 64, T2 = 40, B2 = 280, Y2 = function (v) { return B2 - (B2 - T2) * v / 0.5; };
+    e2("text", { x: 0, y: 18, "font-size": 16, "font-weight": 700, fill: "#2D2D2D" }, "At 100 trees, the variance is almost all floor.");
+    [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(function (v) {
+      e2("line", { x1: L2, x2: 550, y1: Y2(v), y2: Y2(v), stroke: "#ECE8E1" });
+      e2("text", { x: L2 - 8, y: Y2(v) + 5, "text-anchor": "end", "font-size": 13, fill: "#6B645E" }, v === 0 ? "0" : v.toFixed(1));
+    });
+    e2("text", { x: 14, y: (T2 + B2) / 2, "text-anchor": "middle", "font-size": 13, fill: "#3A3632", transform: "rotate(-90 14 " + (T2 + B2) / 2 + ")" }, "variance of the average");
+    function bar(x, rho, label, live) {
+      var fl = rho * D.s2, tot = V(rho, D.B), g = { floor: e2("rect", { x: x, width: 120, fill: "#A85C5C", "fill-opacity": live ? 0.45 : 0.8 }),
+        avg: e2("rect", { x: x, width: 120, fill: "#6B8BA4" }), val: e2("text", { x: x + 60, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#2D2D2D" }),
+        lab: e2("text", { x: x + 60, y: B2 + 20, "text-anchor": "middle", "font-size": 13.5, fill: "#2D2D2D" }, label) };
+      g.set = function (rho) {
+        var fl = rho * D.s2, tot = V(rho, D.B);
+        g.floor.setAttribute("y", Y2(fl)); g.floor.setAttribute("height", B2 - Y2(fl));
+        g.avg.setAttribute("y", Y2(tot)); g.avg.setAttribute("height", Math.max(Y2(fl) - Y2(tot), 1.5));
+        g.val.setAttribute("y", Y2(tot) - 8); g.val.textContent = tot.toFixed(3);
+      };
+      g.set(rho); return g;
+    }
+    bar(90, D.rhoBag, "bagging, \u03c1 = 0.85"); bar(250, D.rhoRF, "forest, \u03c1 = 0.40");
+    var live = bar(410, +inp2.value, "", true);
+    e2("rect", { x: 90, y: 316, width: 12, height: 12, fill: "#A85C5C", "fill-opacity": 0.8 }); e2("text", { x: 108, y: 327, "font-size": 12.5, fill: "#3A3632" }, "floor \u03c1\u03c3\u00b2");
+    e2("rect", { x: 210, y: 316, width: 12, height: 12, fill: "#6B8BA4" }); e2("text", { x: 228, y: 327, "font-size": 12.5, fill: "#3A3632" }, "averaging part (1 \u2212 \u03c1)\u03c3\u00b2/100");
+    e2("text", { x: 0, y: 352, "font-size": 11, fill: "#8C8580" }, "Illustration: \u03c3\u00b2 = 0.50, B = 100. Not measured.");
+    var show2 = function () {
+      var rho = +inp2.value; live.set(rho); live.lab.textContent = "slider, \u03c1 = " + rho.toFixed(2); rOut.textContent = rho.toFixed(2);
+      out2.innerHTML = "&rho; = " + rho.toFixed(2) + ": floor <strong>" + (rho * D.s2).toFixed(3) + "</strong> + averaging part " + ((1 - rho) * D.s2 / D.B).toFixed(5) + " = <strong>" + V(rho, D.B).toFixed(3) + "</strong>";
+    };
+    inp2.addEventListener("input", show2); show2();
+  }
+})();
+</script>
 <script>
 (function () {
   // 29 Sep 2026, Ryan: reveal's "?" panel only knew reveal's own keys. Every
