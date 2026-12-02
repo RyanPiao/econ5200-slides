@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=5b3b93afb71790a8074a1094607cefdb">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=0c24041e3501c33632bc1399fdbee18b">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Time Series I: Trends and Decomposition</title>
@@ -192,16 +192,16 @@
       <div class="content">
         <p class="text-lg" style="margin-bottom: 18px;">Chapters 12&ndash;19 all assumed rows were independent draws from one distribution. You shuffled freely in cross-validation and in the bootstrap. Today we drop that.</p>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 20px 24px;">
+          <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 20px 24px;">
             <p style="font-size: 16pt; font-weight: 700; color: var(--danger-color);">The constraint</p>
             <p style="font-size: 15pt; margin-top: 8px;">You may no longer shuffle. Shuffling lets a model <em>see the future</em> &mdash; and its error metric will look wonderful right up until deployment.</p>
           </div>
-          <div style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 20px 24px;">
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 20px 24px;">
             <p style="font-size: 16pt; font-weight: 700; color: var(--success-color);">The enrichment</p>
             <p style="font-size: 15pt; margin-top: 8px;">Temporal dependence <em>is information</em>. A rising trend, a December spike, a post-recession recovery &mdash; the series' own history becomes a feature.</p>
           </div>
         </div>
-        <div style="background: #f8f6f3; border-radius: 10px; padding: 15px 22px; margin-top: 20px;">
+        <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; padding: 15px 22px; margin-top: 20px;">
           <p style="font-size: 15pt; margin: 0;"><strong>Notation:</strong> a time series is \(y_t\) for \(t = 1, 2, \ldots, T\). You met it in Chapter 1 as a data <em>type</em>. Today it becomes a data <em>structure</em> with rules of its own.</p>
         </div>
       </div>
@@ -332,20 +332,20 @@
       <h2>The Lag Operator</h2>
       <div class="content">
         <p style="text-align: center; font-size: 22pt; margin: 16px 0;">$$Ly_t = y_{t-1}, \qquad L^k y_t = y_{t-k}$$</p>
-        <div style="background: #f8f6f3; border-radius: 10px; padding: 18px 26px; margin-top: 10px;">
+        <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; padding: 18px 26px; margin-top: 10px;">
           <p style="font-size: 16pt; margin: 0;"><strong>Reading:</strong> \(L\) just means <em>&ldquo;look one period back.&rdquo;</em> It is bookkeeping notation, nothing more.</p>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 18px 24px;">
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 18px 24px;">
             <p style="font-size: 15pt; font-weight: 700; color: var(--secondary-color);">Why bother</p>
             <p style="font-size: 15pt; margin-top: 8px;">It makes differencing compact: \(y_t - Ly_t = (1-L)y_t\). One symbol, one clear meaning.</p>
           </div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 18px 24px;">
+          <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 18px 24px;">
             <p style="font-size: 15pt; font-weight: 700; color: var(--accent-color);">Where you meet it next</p>
             <p style="font-size: 15pt; margin-top: 8px;">Chapter 21. \(L\) is the backbone of ARIMA notation &mdash; the AR, the I and the MA are all written in it.</p>
           </div>
         </div>
-        <div class="mathjax_ignore tex2jax_ignore" id="t20w-lag" style="margin-top: 10px;">
+        <div data-step2="1" data-fragment-index="4" class="fragment fade-up mathjax_ignore tex2jax_ignore" id="t20w-lag" style="margin-top: 10px;">
           <svg viewBox="0 0 1160 132" width="100%" role="img" aria-label="Real GDP for eight quarters, the same series shifted back k quarters, and the change over k quarters" style="display:block;font-family:inherit"></svg>
           <div style="display: flex; align-items: center; gap: 10px;"><span style="font-size: 13pt; color: var(--muted-color); white-space: nowrap;">look back k quarters</span><input type="range" min="1" max="4" step="1" value="1" style="flex: 1 1 auto;" aria-label="lag k" onkeydown="event.stopPropagation()"><span class="t20w-lag-k" style="font-size: 14pt; font-weight: 700; min-width: 9em;"></span><span style="font-size: 10.5pt; color: var(--muted-color); white-space: nowrap;">FRED GDPC1, chained 2017 $B, Lab 20&rsquo;s vintage</span></div>
         </div>
@@ -388,13 +388,13 @@
       <h2><i class="fa-solid fa-key" style="color: var(--accent-color);"></i> Key Concept &mdash; Temporal Dependence</h2>
       <div class="content">
         <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Which of this semester's tools stop working on a time series?</p>
-        <p class="text-xl" style="margin-bottom: 22px;">Time series observations are <strong>not independent</strong>. Each value depends on its predecessors. That single fact invalidates three things you have been doing all semester:</p>
+        <p data-step2="1" data-fragment-index="1" class="fragment fade-up text-xl" style="margin-bottom: 22px;">Time series observations are <strong>not independent</strong>. Each value depends on its predecessors. That single fact invalidates three things you have been doing all semester:</p>
         <div style="display: flex; flex-direction: column; gap: 12px;">
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 16px 24px;"><p style="font-size: 16pt; margin: 0;"><strong>Random shuffling in cross-validation</strong> <span style="color: var(--muted-color);">&mdash; Chapter 15</span></p></div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 16px 24px;"><p style="font-size: 16pt; margin: 0;"><strong>Standard bootstrap resampling</strong> <span style="color: var(--muted-color);">&mdash; Chapter 7</span></p></div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 16px 24px;"><p style="font-size: 16pt; margin: 0;"><strong>The i.i.d. error assumption of OLS</strong> <span style="color: var(--muted-color);">&mdash; Chapter 12</span></p></div>
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 16px 24px;"><p style="font-size: 16pt; margin: 0;"><strong>Random shuffling in cross-validation</strong> <span style="color: var(--muted-color);">&mdash; Chapter 15</span></p></div>
+          <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 16px 24px;"><p style="font-size: 16pt; margin: 0;"><strong>Standard bootstrap resampling</strong> <span style="color: var(--muted-color);">&mdash; Chapter 7</span></p></div>
+          <div data-step2="1" data-fragment-index="4" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 16px 24px;"><p style="font-size: 16pt; margin: 0;"><strong>The i.i.d. error assumption of OLS</strong> <span style="color: var(--muted-color);">&mdash; Chapter 12</span></p></div>
         </div>
-        <p style="font-size: 17pt; margin-top: 22px; text-align: center; font-weight: 600; color: var(--danger-color);">From here on, every method must respect chronological order.</p>
+        <p data-step2="1" data-fragment-index="5" class="fragment fade-up" style="font-size: 17pt; margin-top: 22px; text-align: center; font-weight: 600; color: var(--danger-color);">From here on, every method must respect chronological order.</p>
       </div>
     </section>
 
@@ -427,15 +427,15 @@
       <h2>Three Reasons Classical Is Not Enough</h2>
       <div class="content">
         <div style="display: flex; flex-direction: column; gap: 13px;">
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 17px 24px;">
+          <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 17px 24px;">
             <p style="font-size: 16pt; font-weight: 700; color: var(--danger-color);">1. The seasonal pattern is frozen</p>
-            <p style="font-size: 15pt; margin-top: 6px;">Classical forces every December to carry the same factor. But executed on <code>RSXFSN</code>, STL shows the peak-to-trough seasonal swing narrowing from <strong>28.3 percentage points in 2001 to 23.3 in 2024</strong> &mdash; online retail flattened the holiday spike. Classical cannot see that.</p>
+            <p style="font-size: 15pt; margin-top: 6px;">Classical forces every December to carry the same factor. But executed on <code>RSXFSN</code>, STL <span style="color: var(--muted-color); font-size: 0.9em;">(seasonal-trend decomposition by local regression, page 20: the seasonal pattern may drift)</span> shows the peak-to-trough seasonal swing narrowing from <strong>28.3 percentage points in 2001 to 23.3 in 2024</strong> &mdash; online retail flattened the holiday spike. Classical cannot see that.</p>
           </div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 17px 24px;">
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 17px 24px;">
             <p style="font-size: 16pt; font-weight: 700; color: var(--danger-color);">2. Outliers contaminate the trend</p>
             <p style="font-size: 15pt; margin-top: 6px;">A moving average has no defence against April 2020. The shock gets averaged <em>into</em> the trend, and then the residual is wrong on both sides of it.</p>
           </div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 17px 24px;">
+          <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 17px 24px;">
             <p style="font-size: 16pt; font-weight: 700; color: var(--danger-color);">3. One seasonal period only</p>
             <p style="font-size: 15pt; margin-top: 6px;">Hourly data with both a daily and a weekly cycle is out of reach.</p>
           </div>
@@ -446,8 +446,8 @@
     <section id="s2-drift" style="padding: 26px 40px;">
       <h2>Frozen vs. Drifting</h2>
       <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Is December's bump the same size every year?</p>
-      <img src="figures/figure_009_seasonal_drift.png" alt="Left panel: classical multiplicative seasonal factors by month, December at plus 14.7 percent and February at minus 11.1 percent, one fixed pattern for all years. Right panel: STL seasonal factors for 2001 and 2024, with the December peak visibly lower in 2024" style="width: 92%; display: block; margin: 8px auto 0;">
-      <p style="font-size: 14pt; text-align: center; margin-top: 10px; color: var(--muted-color);">Same series, same period. The left panel reports one answer for 26 years; the right panel lets the answer move.</p>
+      <div class="mathjax_ignore tex2jax_ignore" id="t20x-drift" style="margin-top: 4px;"><svg viewBox="0 0 1180 400" width="100%" role="img" aria-label="Left: classical seasonal factors by month, December plus 14.7 percent, February minus 11.1 percent, one pattern for every year. Right, one year per click: STL seasonal factors for 2001 and 2024, each with its peak-to-trough swing drawn as a bracket, 28.3 points in 2001 and 23.3 in 2024" style="display:block;font-family:inherit"></svg><span class="fragment t20x-drift-step" data-fragment-index="1" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span><span class="fragment t20x-drift-step" data-fragment-index="2" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span></div>
+      <p style="font-size: 14pt; text-align: center; margin-top: 10px; color: var(--muted-color);">Same series, same period. The left panel reports one answer for 26 years; the right panel lets the answer move. STL <span style="color: var(--muted-color); font-size: 0.9em;">(seasonal-trend decomposition by local regression, page 20: the seasonal pattern may drift)</span>.</p>
     </section>
 
     <section id="s2-stl" style="padding: 32px 55px;">
@@ -593,7 +593,7 @@
       <h2>Reading a Decomposition</h2>
       <div class="content">
         <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> Which part of a month's sales is news?</p>
-        <p style="font-size: 14pt; color: var(--muted-color); margin-bottom: 10px;">Executed on FRED <code>RSXFSN</code> with <code>STL(log, period=12, robust=True)</code></p>
+        <p data-step2="1" data-fragment-index="1" class="fragment fade-up" style="font-size: 14pt; color: var(--muted-color); margin-bottom: 10px;">Executed on FRED <code>RSXFSN</code> with <code>STL(log, period=12, robust=True)</code></p>
         <table style="width: 100%; border-collapse: collapse; font-size: 16pt;">
           <thead>
             <tr style="background: #f0f5f8;">
@@ -605,12 +605,12 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td style="padding: 13px 16px; font-weight: 700;">Dec 2019</td><td style="padding: 13px 16px; text-align: center;">$511.4B</td><td style="padding: 13px 16px; text-align: center;">$456.9B</td><td style="padding: 13px 16px; text-align: center; color: var(--success-color); font-weight: 700;">+11.7%</td><td style="padding: 13px 16px; text-align: center;">+0.2%</td></tr>
-            <tr style="background: #faf9f7;"><td style="padding: 13px 16px; font-weight: 700;">Mar 2020</td><td style="padding: 13px 16px; text-align: center;">$421.2B</td><td style="padding: 13px 16px; text-align: center;">$466.0B</td><td style="padding: 13px 16px; text-align: center;">+2.1%</td><td style="padding: 13px 16px; text-align: center; color: var(--danger-color); font-weight: 700;">&minus;11.5%</td></tr>
-            <tr><td style="padding: 13px 16px; font-weight: 700;">Apr 2020</td><td style="padding: 13px 16px; text-align: center;">$373.0B</td><td style="padding: 13px 16px; text-align: center;">$469.3B</td><td style="padding: 13px 16px; text-align: center;">+0.5%</td><td style="padding: 13px 16px; text-align: center; color: var(--danger-color); font-weight: 700;">&minus;20.9%</td></tr>
+            <tr data-step2="1" data-fragment-index="2" class="fragment fade-up"><td style="padding: 13px 16px; font-weight: 700;">Dec 2019</td><td style="padding: 13px 16px; text-align: center;">$511.4B</td><td style="padding: 13px 16px; text-align: center;">$456.9B</td><td style="padding: 13px 16px; text-align: center; color: var(--success-color); font-weight: 700;">+11.7%</td><td style="padding: 13px 16px; text-align: center;">+0.2%</td></tr>
+            <tr data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #faf9f7;"><td style="padding: 13px 16px; font-weight: 700;">Mar 2020</td><td style="padding: 13px 16px; text-align: center;">$421.2B</td><td style="padding: 13px 16px; text-align: center;">$466.0B</td><td style="padding: 13px 16px; text-align: center;">+2.1%</td><td style="padding: 13px 16px; text-align: center; color: var(--danger-color); font-weight: 700;">&minus;11.5%</td></tr>
+            <tr data-step2="1" data-fragment-index="4" class="fragment fade-up"><td style="padding: 13px 16px; font-weight: 700;">Apr 2020</td><td style="padding: 13px 16px; text-align: center;">$373.0B</td><td style="padding: 13px 16px; text-align: center;">$469.3B</td><td style="padding: 13px 16px; text-align: center;">+0.5%</td><td style="padding: 13px 16px; text-align: center; color: var(--danger-color); font-weight: 700;">&minus;20.9%</td></tr>
           </tbody>
         </table>
-        <div style="background: #f8f6f3; border-radius: 10px; padding: 15px 22px; margin-top: 16px;">
+        <div data-step2="1" data-fragment-index="5" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; padding: 15px 22px; margin-top: 16px;">
           <p style="font-size: 15pt; margin: 0;"><strong>December 2019 was entirely unsurprising.</strong> The trend says $456.9B; December typically adds 11.7%. The $55B holiday bump was the <em>expected</em> part. Two-tenths of a percent was the news.</p>
         </div>
       </div>
@@ -643,11 +643,11 @@
           <p class="text-lg" style="font-weight: 600; margin: 0;">STL with <code>robust=True</code> put April 2020 almost entirely in the <strong>residual</strong> (&minus;20.9%) and left the trend nearly flat. STL with <code>robust=False</code> would have pulled the <strong>trend</strong> down instead.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 11px; margin-top: 16px;">
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>1.</strong> Which is the <em>right</em> answer &mdash; and does the question even have one?</p></div>
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>2.</strong> You are forecasting retail sales for 2027. Which version do you want, and why?</p></div>
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>3.</strong> Name one series where you would want the <em>opposite</em> choice.</p></div>
+          <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>1.</strong> Which is the <em>right</em> answer &mdash; and does the question even have one?</p></div>
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>2.</strong> You are forecasting retail sales for 2027. Which version do you want, and why?</p></div>
+          <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>3.</strong> Name one series where you would want the <em>opposite</em> choice.</p></div>
         </div>
-        <p style="font-size: 14pt; color: var(--muted-color); text-align: center; margin-top: 16px;">Pairs &bull; 2 minutes &bull; then two volunteers</p>
+        <p data-step2="1" data-fragment-index="4" class="fragment fade-up" style="font-size: 14pt; color: var(--muted-color); text-align: center; margin-top: 16px;">Pairs &bull; 2 minutes &bull; then two volunteers</p>
         </div>
     </section>
 
@@ -680,10 +680,10 @@
         <div class="misconception" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 22px 28px;">
           <p style="font-size: 19pt; font-style: italic; margin: 0;">&ldquo;Seasonal adjustment removes all time-series patterns.&rdquo;</p>
         </div>
-        <div style="background: #f8f6f3; border-radius: 10px; padding: 20px 26px; margin-top: 20px;">
+        <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; padding: 20px 26px; margin-top: 20px;">
           <p style="font-size: 16pt; margin: 0;">It removes the <strong>seasonal</strong> component &mdash; and nothing else. A seasonally adjusted GDP series is still \(I(1)\) and still strongly autocorrelated.</p>
         </div>
-        <div style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 18px 26px; margin-top: 14px;">
+        <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 18px 26px; margin-top: 14px;">
           <p style="font-size: 16pt; margin: 0;"><strong>The rule:</strong> test stationarity <em>after</em> seasonal adjustment, not <em>instead of</em> it. Only the STL residual approximates white noise, and only when the decomposition is well specified.</p>
         </div>
       </div>
@@ -864,7 +864,7 @@
       <h2>Executed: U.S. Real GDP</h2>
       <div class="content">
         <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What do both tests say about real GDP?</p>
-        <p style="font-size: 14pt; color: var(--muted-color); margin-bottom: 10px;">FRED <code>GDPC1</code>, 1990 Q1 &ndash; 2026 Q3, quarterly, chained 2017 dollars ($10,047.4B &rarr; $24,611.1B)</p>
+        <p data-step2="1" data-fragment-index="1" class="fragment fade-up" style="font-size: 14pt; color: var(--muted-color); margin-bottom: 10px;">FRED <code>GDPC1</code>, 1990 Q1 &ndash; 2026 Q3, quarterly, chained 2017 dollars ($10,047.4B &rarr; $24,611.1B)</p>
         <table style="width: 100%; border-collapse: collapse; font-size: 16pt;">
           <thead>
             <tr style="background: #f0f5f8;">
@@ -877,11 +877,11 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td style="padding: 14px 16px; font-weight: 700;">Levels</td><td style="padding: 14px 16px; text-align: center;">1.045</td><td style="padding: 14px 16px; text-align: center;">0.995</td><td style="padding: 14px 16px; text-align: center;">1.702</td><td style="padding: 14px 16px; text-align: center;">0.010</td><td style="padding: 14px 16px; color: var(--secondary-color); font-weight: 700;">Difference it</td></tr>
-            <tr style="background: #faf9f7;"><td style="padding: 14px 16px; font-weight: 700;">First difference</td><td style="padding: 14px 16px; text-align: center;">&minus;14.260</td><td style="padding: 14px 16px; text-align: center;">&lt; 1e&minus;6</td><td style="padding: 14px 16px; text-align: center;">0.225</td><td style="padding: 14px 16px; text-align: center;">0.100</td><td style="padding: 14px 16px; color: var(--success-color); font-weight: 700;">Stationary &#10003;</td></tr>
+            <tr data-step2="1" data-fragment-index="2" class="fragment fade-up"><td style="padding: 14px 16px; font-weight: 700;">Levels</td><td style="padding: 14px 16px; text-align: center;">1.045</td><td style="padding: 14px 16px; text-align: center;">0.995</td><td style="padding: 14px 16px; text-align: center;">1.702</td><td style="padding: 14px 16px; text-align: center;">0.010</td><td style="padding: 14px 16px; color: var(--secondary-color); font-weight: 700;">Difference it</td></tr>
+            <tr data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #faf9f7;"><td style="padding: 14px 16px; font-weight: 700;">First difference</td><td style="padding: 14px 16px; text-align: center;">&minus;14.260</td><td style="padding: 14px 16px; text-align: center;">&lt; 1e&minus;6</td><td style="padding: 14px 16px; text-align: center;">0.225</td><td style="padding: 14px 16px; text-align: center;">0.100</td><td style="padding: 14px 16px; color: var(--success-color); font-weight: 700;">Stationary &#10003;</td></tr>
           </tbody>
         </table>
-        <div style="background: #f8f6f3; border-radius: 10px; padding: 16px 24px; margin-top: 18px;">
+        <div data-step2="1" data-fragment-index="4" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; padding: 16px 24px; margin-top: 18px;">
           <p style="font-size: 16pt; margin: 0;"><strong>GDP is \(I(1)\).</strong> The differenced series is your modelling target &mdash; and its two most extreme values are <strong>2020 Q2 at &minus;$1,631.2B</strong> and <strong>2020 Q3 at +$1,480.9B</strong>, back to back.</p>
         </div>
       </div>
@@ -897,11 +897,11 @@
           <p style="font-size: 15pt; margin-top: 5px;">From <strong>1990</strong> &mdash; KPSS returns <strong>0.225, \(p = 0.100\)</strong>, and everything is clean.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 9px; margin-top: 14px;">
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 12px 20px;"><p style="font-size: 15pt; margin: 0;"><strong>1.</strong> Same series, two samples, opposite results. What changed?</p></div>
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 12px 20px;"><p style="font-size: 15pt; margin: 0;"><strong>2.</strong> Give three concrete reasons a differenced macro series can still fail KPSS.</p></div>
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 12px 20px;"><p style="font-size: 15pt; margin: 0;"><strong>3.</strong> What do you do next &mdash; and what goes in the methods section?</p></div>
+          <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 12px 20px;"><p style="font-size: 15pt; margin: 0;"><strong>1.</strong> Same series, two samples, opposite results. What changed?</p></div>
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 12px 20px;"><p style="font-size: 15pt; margin: 0;"><strong>2.</strong> Give three concrete reasons a differenced macro series can still fail KPSS.</p></div>
+          <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 12px 20px;"><p style="font-size: 15pt; margin: 0;"><strong>3.</strong> What do you do next &mdash; and what goes in the methods section?</p></div>
         </div>
-        <p style="font-size: 14pt; color: var(--muted-color); text-align: center; margin-top: 12px;">Pairs &bull; 2 minutes</p>
+        <p data-step2="1" data-fragment-index="4" class="fragment fade-up" style="font-size: 14pt; color: var(--muted-color); text-align: center; margin-top: 12px;">Pairs &bull; 2 minutes</p>
         </div>
     </section>
 
@@ -929,14 +929,14 @@
         <div class="misconception" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 22px 28px;">
           <p style="font-size: 18pt; font-style: italic; margin: 0;">&ldquo;My model is fine on non-stationary data &mdash; I included a time trend.&rdquo;</p>
         </div>
-        <div style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 18px 26px; margin-top: 18px;">
+        <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 18px 26px; margin-top: 18px;">
           <p style="font-size: 16pt; margin: 0;"><strong>True for a <em>deterministic</em> trend.</strong> If the series really does revert to a straight line, a time trend term handles it.</p>
         </div>
-        <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 18px 26px; margin-top: 14px;">
+        <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 18px 26px; margin-top: 14px;">
           <p style="font-size: 16pt; margin: 0;"><strong>False for a <em>stochastic</em> trend.</strong> With a unit root, adding \(t\) to the regression produces a spurious regression: inflated \(R^2\), invalid \(t\)-statistics, and no predictive power at all.</p>
         </div>
-        <p style="font-size: 17pt; margin-top: 20px; text-align: center; font-weight: 600;">The ADF/KPSS pair tells you which case you are in. Test; never assume.</p>
-        <div class="mathjax_ignore tex2jax_ignore" id="t20w-spur" style="display: grid; grid-template-columns: 1fr 380px; gap: 14px; align-items: center; margin-top: 6px;">
+        <p data-step2="1" data-fragment-index="3" class="fragment fade-up" style="font-size: 17pt; margin-top: 20px; text-align: center; font-weight: 600;">The ADF/KPSS pair tells you which case you are in. Test; never assume.</p>
+        <div data-step2="1" data-fragment-index="4" class="fragment fade-up mathjax_ignore tex2jax_ignore" id="t20w-spur" style="display: grid; grid-template-columns: 1fr 380px; gap: 14px; align-items: center; margin-top: 6px;">
           <svg viewBox="0 0 760 140" width="100%" role="img" aria-label="Two independent simulated random walks, and what a regression of one on the other with a time trend reports" style="display:block;font-family:inherit"></svg>
           <div><div style="display: flex; align-items: center; gap: 10px;"><span style="font-size: 13pt; color: var(--muted-color);">pair</span><input type="range" min="1" max="20" step="1" value="2" style="flex: 1 1 auto;" aria-label="simulated pair" onkeydown="event.stopPropagation()"></div>
           <p class="t20w-spur-out" style="font-size: 13pt; line-height: 1.4; margin: 4px 0 0;"></p></div>
@@ -968,16 +968,16 @@
       <div class="content">
         <p class="text-lg" style="margin-bottom: 16px;">Chapter 6 callback. Analyze only the banks that <em>survived</em> 2008 and your parameters describe survivors, not the population.</p>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 18px 24px;">
+          <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 18px 24px;">
             <p style="font-size: 15pt; font-weight: 700; color: var(--secondary-color);">Trained on surviving banks</p>
             <p style="font-size: 15pt; margin-top: 8px;">Shows <em>lower</em> pre-crisis risk. The riskiest institutions are simply absent from the sample.</p>
           </div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 18px 24px;">
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 18px 24px;">
             <p style="font-size: 15pt; font-weight: 700; color: var(--danger-color);">Trained on all banks</p>
             <p style="font-size: 15pt; margin-top: 8px;">Shows the real distribution &mdash; including the tail that failed.</p>
           </div>
         </div>
-        <div style="background: #f8f6f3; border-radius: 10px; padding: 17px 24px; margin-top: 18px;">
+        <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; padding: 17px 24px; margin-top: 18px;">
           <p style="font-size: 16pt; margin: 0;">The break did not just change the parameters. It <strong>removed observations selectively</strong>, biasing everything estimated afterwards. A break is a sampling event as well as a parameter event.</p>
         </div>
       </div>
@@ -1081,18 +1081,18 @@
       <h2>Unknown Dates: Bai-Perron and PELT</h2>
       <div class="content">
         <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> How do you find a break when you do not know the date?</p>
-        <div style="background: #f8f6f3; border-radius: 10px; padding: 16px 24px;">
+        <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; padding: 16px 24px;">
           <p style="font-size: 15pt; margin: 0;"><strong>Bai-Perron (1998)</strong> extends Chow to <em>unknown</em> dates, testing sequentially for multiple breaks. Worth knowing: Hall et al. (2025) show it loses power when breaks sit near the <em>ends</em> of the sample &mdash; which is exactly where COVID sits.</p>
         </div>
-        <pre style="background: #2d2d2d; border-radius: 8px; padding: 15px 22px; font-size: 14pt; color: #f8f8f2; overflow: hidden; margin-top: 16px;"><code>gdp_growth = gdp.pct_change().dropna() * 100
+        <pre data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #2d2d2d; border-radius: 8px; padding: 15px 22px; font-size: 14pt; color: #f8f8f2; overflow: hidden; margin-top: 16px;"><code>gdp_growth = gdp.pct_change().dropna() * 100
 algo = rpt.Pelt(model="rbf").fit(gdp_growth.values)
 breakpoints = algo.predict(pen=1)</code></pre>
-        <p style="font-size: 13.5pt; color: var(--muted-color); margin: 8px 0 0;">By default ruptures only tries a break at every fifth quarter (<code>jump=5</code>), and the date it reports is the last quarter <em>before</em> the break.</p>
+        <p data-step2="1" data-fragment-index="3" class="fragment fade-up" style="font-size: 13.5pt; color: var(--muted-color); margin: 8px 0 0;">By default ruptures only tries a break at every fifth quarter (<code>jump=5</code>), and the date it reports is the last quarter <em>before</em> the break.</p>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px;">
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 15px 22px;">
+          <div data-step2="1" data-fragment-index="4" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 15px 22px;">
             <p style="font-size: 15pt; margin: 0;"><code>model="rbf"</code> detects shifts in the <em>whole distribution</em> &mdash; mean <strong>and</strong> variance. Which is what a recession does.</p>
           </div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 15px 22px;">
+          <div data-step2="1" data-fragment-index="5" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 15px 22px;">
             <p style="font-size: 15pt; margin: 0;"><code>pen</code> is the penalty for adding a break. Higher &rarr; fewer, more confident breaks. <strong>It is not chosen for you.</strong></p>
           </div>
         </div>
@@ -1136,11 +1136,11 @@ breakpoints = algo.predict(pen=1)</code></pre>
           <p class="text-lg" style="margin: 0;">You are presenting to the state budget office. Your slide says <em>&ldquo;we detect a structural break in Massachusetts sales-tax receipts in 2020 Q2.&rdquo;</em> A skeptical analyst asks why they should believe it.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 11px; margin-top: 16px;">
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>1.</strong> What is the <em>strongest</em> version of their objection?</p></div>
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>2.</strong> What would you have brought to the meeting to answer it?</p></div>
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>3.</strong> Does it matter that you knew about COVID <em>before</em> you ran the algorithm?</p></div>
+          <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>1.</strong> What is the <em>strongest</em> version of their objection?</p></div>
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>2.</strong> What would you have brought to the meeting to answer it?</p></div>
+          <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 16pt; margin: 0;"><strong>3.</strong> Does it matter that you knew about COVID <em>before</em> you ran the algorithm?</p></div>
         </div>
-        <p style="font-size: 14pt; color: var(--muted-color); text-align: center; margin-top: 16px;">Pairs &bull; 2 minutes &bull; then one volunteer plays the analyst</p>
+        <p data-step2="1" data-fragment-index="4" class="fragment fade-up" style="font-size: 14pt; color: var(--muted-color); text-align: center; margin-top: 16px;">Pairs &bull; 2 minutes &bull; then one volunteer plays the analyst</p>
         </div>
     </section>
 
@@ -1191,13 +1191,13 @@ breakpoints = algo.predict(pen=1)</code></pre>
             </tr>
           </thead>
           <tbody>
-            <tr><td style="padding: 11px 16px;">Commuter Rail</td><td style="padding: 11px 16px; text-align: center;">~33K daily</td><td style="padding: 11px 16px; text-align: center;">above pre-COVID</td><td style="padding: 11px 16px; text-align: center; color: var(--success-color); font-weight: 700;">&gt;100%</td></tr>
-            <tr style="background: #faf9f7;"><td style="padding: 11px 16px;">Bus</td><td style="padding: 11px 16px; text-align: center;">~350K daily</td><td style="padding: 11px 16px; text-align: center;">~280K daily</td><td style="padding: 11px 16px; text-align: center;">~80%</td></tr>
-            <tr><td style="padding: 11px 16px;">Subway (all lines)</td><td style="padding: 11px 16px; text-align: center;">~550K daily</td><td style="padding: 11px 16px; text-align: center;">~385K daily</td><td style="padding: 11px 16px; text-align: center; color: var(--danger-color); font-weight: 700;">~70%</td></tr>
-            <tr style="background: #faf9f7;"><td style="padding: 11px 16px;">Red Line (core)</td><td style="padding: 11px 16px; text-align: center;">~220K daily</td><td style="padding: 11px 16px; text-align: center;">~150K daily</td><td style="padding: 11px 16px; text-align: center; color: var(--danger-color); font-weight: 700;">~68%</td></tr>
+            <tr data-step2="1" data-fragment-index="1" class="fragment fade-up"><td style="padding: 11px 16px;">Commuter Rail</td><td style="padding: 11px 16px; text-align: center;">~33K daily</td><td style="padding: 11px 16px; text-align: center;">above pre-COVID</td><td style="padding: 11px 16px; text-align: center; color: var(--success-color); font-weight: 700;">&gt;100%</td></tr>
+            <tr data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #faf9f7;"><td style="padding: 11px 16px;">Bus</td><td style="padding: 11px 16px; text-align: center;">~350K daily</td><td style="padding: 11px 16px; text-align: center;">~280K daily</td><td style="padding: 11px 16px; text-align: center;">~80%</td></tr>
+            <tr data-step2="1" data-fragment-index="3" class="fragment fade-up"><td style="padding: 11px 16px;">Subway (all lines)</td><td style="padding: 11px 16px; text-align: center;">~550K daily</td><td style="padding: 11px 16px; text-align: center;">~385K daily</td><td style="padding: 11px 16px; text-align: center; color: var(--danger-color); font-weight: 700;">~70%</td></tr>
+            <tr data-step2="1" data-fragment-index="4" class="fragment fade-up" style="background: #faf9f7;"><td style="padding: 11px 16px;">Red Line (core)</td><td style="padding: 11px 16px; text-align: center;">~220K daily</td><td style="padding: 11px 16px; text-align: center;">~150K daily</td><td style="padding: 11px 16px; text-align: center; color: var(--danger-color); font-weight: 700;">~68%</td></tr>
           </tbody>
         </table>
-        <div style="background: #f8f6f3; border-radius: 10px; padding: 15px 22px; margin-top: 14px;">
+        <div data-step2="1" data-fragment-index="5" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; padding: 15px 22px; margin-top: 14px;">
           <p style="font-size: 15pt; margin: 0;">The divergence is the economics. Commuter rail passed its pre-pandemic ridership in <strong>September 2024</strong>; the subway did not, because downtown office visitation stalled at <strong>61% of 2019 levels</strong>. The MBTA's demand models, calibrated to a 2019 base year, systematically <em>overpredict</em> subway ridership &mdash; pre-break parameters in a post-break world.</p>
         </div>
       </div>
@@ -1251,14 +1251,14 @@ breakpoints = algo.predict(pen=1)</code></pre>
             </tr>
           </thead>
           <tbody>
-            <tr><td style="padding: 12px 16px; font-weight: 700;">Random \(k\)-fold</td><td style="padding: 12px 16px;">random months</td><td style="padding: 12px 16px;">random months</td><td style="padding: 12px 16px; color: var(--danger-color); font-weight: 700;">future leaks in</td></tr>
-            <tr style="background: #faf9f7;"><td style="padding: 12px 16px; font-weight: 700;">Expanding window</td><td style="padding: 12px 16px;">Jan 2015 &ndash; Dec 2019</td><td style="padding: 12px 16px;">Jan &ndash; Jun 2020</td><td style="padding: 12px 16px; color: var(--success-color); font-weight: 700;">none &#10003;</td></tr>
-            <tr><td style="padding: 12px 16px; font-weight: 700;">Sliding window (3 yr)</td><td style="padding: 12px 16px;">Jan 2017 &ndash; Dec 2019</td><td style="padding: 12px 16px;">Jan &ndash; Jun 2020</td><td style="padding: 12px 16px; color: var(--success-color); font-weight: 700;">none &#10003; (drops old data)</td></tr>
+            <tr data-step2="1" data-fragment-index="1" class="fragment fade-up"><td style="padding: 12px 16px; font-weight: 700;">Random \(k\)-fold</td><td style="padding: 12px 16px;">random months</td><td style="padding: 12px 16px;">random months</td><td style="padding: 12px 16px; color: var(--danger-color); font-weight: 700;">future leaks in</td></tr>
+            <tr data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #faf9f7;"><td style="padding: 12px 16px; font-weight: 700;">Expanding window</td><td style="padding: 12px 16px;">Jan 2015 &ndash; Dec 2019</td><td style="padding: 12px 16px;">Jan &ndash; Jun 2020</td><td style="padding: 12px 16px; color: var(--success-color); font-weight: 700;">none &#10003;</td></tr>
+            <tr data-step2="1" data-fragment-index="3" class="fragment fade-up"><td style="padding: 12px 16px; font-weight: 700;">Sliding window (3 yr)</td><td style="padding: 12px 16px;">Jan 2017 &ndash; Dec 2019</td><td style="padding: 12px 16px;">Jan &ndash; Jun 2020</td><td style="padding: 12px 16px; color: var(--success-color); font-weight: 700;">none &#10003; (drops old data)</td></tr>
           </tbody>
         </table>
-        <pre style="background: #2d2d2d; border-radius: 8px; padding: 13px 22px; font-size: 14pt; color: #f8f8f2; overflow: hidden; margin-top: 16px;"><code>from sklearn.model_selection import TimeSeriesSplit
+        <pre data-step2="1" data-fragment-index="4" class="fragment fade-up" style="background: #2d2d2d; border-radius: 8px; padding: 13px 22px; font-size: 14pt; color: #f8f8f2; overflow: hidden; margin-top: 16px;"><code>from sklearn.model_selection import TimeSeriesSplit
 tscv = TimeSeriesSplit(n_splits=5)</code></pre>
-        <div style="background: #f8f6f3; border-radius: 10px; padding: 14px 22px; margin-top: 14px;">
+        <div data-step2="1" data-fragment-index="5" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; padding: 14px 22px; margin-top: 14px;">
           <p style="font-size: 15pt; margin: 0;"><strong>Slide rather than expand when old data describes a different regime.</strong> If a break occurred in 2020, training on 2015&ndash;2019 may hurt more than it helps. Hespeler et al. (2025) find sliding windows beat expanding ones exactly under structural breaks.</p>
         </div>
       </div>
@@ -1270,10 +1270,10 @@ tscv = TimeSeriesSplit(n_splits=5)</code></pre>
         <div class="misconception" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 22px 28px;">
           <p style="font-size: 19pt; font-style: italic; margin: 0;">&ldquo;I can just do a simple 80/20 split on my time series.&rdquo;</p>
         </div>
-        <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 20px 26px; margin-top: 20px;">
+        <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 20px 26px; margin-top: 20px;">
           <p style="font-size: 16pt; margin: 0;">One split evaluates your model on <strong>exactly one future period</strong> &mdash; which might be unusually easy or unusually hard, and you have no way to tell which.</p>
         </div>
-        <div style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 18px 26px; margin-top: 16px;">
+        <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 18px 26px; margin-top: 16px;">
           <p style="font-size: 16pt; margin: 0;">Time series CV generates multiple folds, each preserving order, so you can estimate the <strong>variance</strong> of your forecast error rather than one point. Same logic as \(k\)-fold in Chapter 15, adapted for time.</p>
         </div>
       </div>
@@ -1283,11 +1283,11 @@ tscv = TimeSeriesSplit(n_splits=5)</code></pre>
       <h2><i class="fa-solid fa-flag-checkered" style="color: var(--accent-color);"></i> Five Things to Carry Out</h2>
       <div class="content">
         <div style="display: flex; flex-direction: column; gap: 10px;">
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>1.</strong> Time series violates the independence assumption behind everything in Ch 12&ndash;19. <strong>Order matters.</strong></p></div>
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>2.</strong> Decomposition separates signal from noise. Robust STL puts shocks in the <em>residual</em> instead of bending the trend. <strong>Only the residual is news.</strong></p></div>
-          <div style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>3.</strong> Stationarity is the prerequisite. ADF and KPSS have opposite nulls &mdash; run both, read the 2&times;2 table. <strong>When they disagree, that is the finding.</strong></p></div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>4.</strong> Structural breaks invalidate trained models. <strong>Report your penalty.</strong> Use Chow for a date you named in advance.</p></div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>5.</strong> <strong>Never shuffle.</strong> Expanding or sliding windows, always.</p></div>
+          <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>1.</strong> Time series violates the independence assumption behind everything in Ch 12&ndash;19. <strong>Order matters.</strong></p></div>
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>2.</strong> Decomposition separates signal from noise. Robust STL puts shocks in the <em>residual</em> instead of bending the trend. <strong>Only the residual is news.</strong></p></div>
+          <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>3.</strong> Stationarity is the prerequisite. ADF and KPSS have opposite nulls &mdash; run both, read the 2&times;2 table. <strong>When they disagree, that is the finding.</strong></p></div>
+          <div data-step2="1" data-fragment-index="4" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>4.</strong> Structural breaks invalidate trained models. <strong>Report your penalty.</strong> Use Chow for a date you named in advance.</p></div>
+          <div data-step2="1" data-fragment-index="5" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 14px 22px;"><p style="font-size: 15.5pt; margin: 0;"><strong>5.</strong> <strong>Never shuffle.</strong> Expanding or sliding windows, always.</p></div>
         </div>
       </div>
     </section>
@@ -1299,10 +1299,10 @@ tscv = TimeSeriesSplit(n_splits=5)</code></pre>
           <p style="font-size: 16pt; line-height: 1.65;">Real GDP in levels trends upward for seventy years. The ADF test fails to reject a unit root.</p>
           <p style="font-size: 17pt; line-height: 1.65; margin-top: 12px;"><strong>Why does that matter before modelling?</strong></p>
         </div>
-        <div style="background: #f4f7f4; border-left: 4px solid var(--accent-color); padding: 15px 22px; border-radius: 8px; margin-top: 16px;">
+        <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #f4f7f4; border-left: 4px solid var(--accent-color); padding: 15px 22px; border-radius: 8px; margin-top: 16px;">
           <p style="font-size: 15.5pt; line-height: 1.6;"><strong>Any answer earns full credit</strong> &mdash; attendance marks that you were here, not that you were right. You get the reasoning either way.</p>
         </div>
-        <div style="background: #f8f6f3; border-left: 4px solid var(--danger-color); padding: 15px 22px; border-radius: 8px; margin-top: 16px;">
+        <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #f8f6f3; border-left: 4px solid var(--danger-color); padding: 15px 22px; border-radius: 8px; margin-top: 16px;">
           <p style="font-size: 16pt;"><i class="fa-solid fa-lock" style="color: var(--danger-color);"></i> <strong>Attendance is the check-in on your phone</strong> &mdash; enter your NUID once, then vote in today&rsquo;s polls. <strong>No Canvas quiz and no access code.</strong></p>
         </div>
       </div>
@@ -1313,11 +1313,11 @@ tscv = TimeSeriesSplit(n_splits=5)</code></pre>
       <div class="content">
         <p style="font-size: 14pt; color: var(--muted-color); margin: 0 0 10px;">Diagnostic, 117 minutes of core. Two series from FRED, <code>RSXFSN</code> and <code>GDPC1</code>, frozen at one vintage so the numbers do not move.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 12px 20px;"><p style="font-size: 14.5pt; margin: 0;"><strong>Parts 1&ndash;2 (diagnose).</strong> An analyst&rsquo;s STL says December&rsquo;s swing in retail sales more than doubled since 2000, and an ADF&ndash;KPSS pair calls every trending series non-stationary. Find what each one assumed, and repair it.</p></div>
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 12px 20px;"><p style="font-size: 14.5pt; margin: 0;"><strong>Parts 3&ndash;5 (extend).</strong> MSTL on hourly demand with two cycles; a block bootstrap band around the GDP trend; PELT on GDP growth, then a stationarity test inside each regime it finds.</p></div>
-          <div style="background: #f8f6f3; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 12px 20px;"><p style="font-size: 14.5pt; margin: 0;"><strong>Write it yourself, then ship it.</strong> <code>regime_tests()</code>: one row per regime with both tests. Paste it, unchanged, into <code>decompose.py</code>.</p></div>
+          <div data-step2="1" data-fragment-index="1" class="fragment fade-up" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 12px 20px;"><p style="font-size: 14.5pt; margin: 0;"><strong>Parts 1&ndash;2 (diagnose).</strong> An analyst&rsquo;s STL says December&rsquo;s swing in retail sales more than doubled since 2000, and an ADF&ndash;KPSS pair calls every trending series non-stationary. Find what each one assumed, and repair it.</p></div>
+          <div data-step2="1" data-fragment-index="2" class="fragment fade-up" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 12px 20px;"><p style="font-size: 14.5pt; margin: 0;"><strong>Parts 3&ndash;5 (extend).</strong> MSTL on hourly demand with two cycles; a block bootstrap band around the GDP trend; PELT on GDP growth, then a stationarity test inside each regime it finds.</p></div>
+          <div data-step2="1" data-fragment-index="3" class="fragment fade-up" style="background: #f8f6f3; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 12px 20px;"><p style="font-size: 14.5pt; margin: 0;"><strong>Write it yourself, then ship it.</strong> <code>regime_tests()</code>: one row per regime with both tests. Paste it, unchanged, into <code>decompose.py</code>.</p></div>
         </div>
-        <div style="display: flex; gap: 6px; margin-top: 14px; align-items: stretch;"><div style="flex: 1 1 0; background: #fdf0ea; border-top: 4px solid #A85C5C; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 1 <span style="font-weight: 400; color: var(--muted-color);">diagnose</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">an analyst&rsquo;s STL on retail sales</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #fdf0ea; border-top: 4px solid #A85C5C; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 2 <span style="font-weight: 400; color: var(--muted-color);">diagnose</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">an ADF&ndash;KPSS pair on trending series</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #f0f5f8; border-top: 4px solid #2F6F8F; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 3 <span style="font-weight: 400; color: var(--muted-color);">extend</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">MSTL, hourly demand, two cycles</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #f0f5f8; border-top: 4px solid #2F6F8F; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 4 <span style="font-weight: 400; color: var(--muted-color);">extend</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">a block bootstrap band around the GDP trend</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #f0f5f8; border-top: 4px solid #2F6F8F; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 5 <span style="font-weight: 400; color: var(--muted-color);">extend</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">PELT on GDP growth, a test in each regime</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #eef5ee; border-top: 4px solid #6A8E6B; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Write it <span style="font-weight: 400; color: var(--muted-color);">yourself</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;"><code>regime_tests()</code></p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #eef5ee; border-top: 4px solid #6A8E6B; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Ship it <span style="font-weight: 400; color: var(--muted-color);"></span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">into <code>decompose.py</code></p></div></div>
+        <div data-step2="1" data-fragment-index="4" class="fragment fade-up" style="display: flex; gap: 6px; margin-top: 14px; align-items: stretch;"><div style="flex: 1 1 0; background: #fdf0ea; border-top: 4px solid #A85C5C; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 1 <span style="font-weight: 400; color: var(--muted-color);">diagnose</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">an analyst&rsquo;s STL on retail sales</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #fdf0ea; border-top: 4px solid #A85C5C; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 2 <span style="font-weight: 400; color: var(--muted-color);">diagnose</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">an ADF&ndash;KPSS pair on trending series</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #f0f5f8; border-top: 4px solid #2F6F8F; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 3 <span style="font-weight: 400; color: var(--muted-color);">extend</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">MSTL, hourly demand, two cycles</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #f0f5f8; border-top: 4px solid #2F6F8F; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 4 <span style="font-weight: 400; color: var(--muted-color);">extend</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">a block bootstrap band around the GDP trend</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #f0f5f8; border-top: 4px solid #2F6F8F; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Part 5 <span style="font-weight: 400; color: var(--muted-color);">extend</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">PELT on GDP growth, a test in each regime</p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #eef5ee; border-top: 4px solid #6A8E6B; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Write it <span style="font-weight: 400; color: var(--muted-color);">yourself</span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;"><code>regime_tests()</code></p></div><div style="align-self: center; color: #8C8580; font-size: 16pt;">&rarr;</div><div style="flex: 1 1 0; background: #eef5ee; border-top: 4px solid #6A8E6B; border-radius: 8px; padding: 8px 10px;"><p style="font-size: 12.5pt; font-weight: 700; margin: 0;">Ship it <span style="font-weight: 400; color: var(--muted-color);"></span></p><p style="font-size: 12pt; margin: 4px 0 0; line-height: 1.3;">into <code>decompose.py</code></p></div></div>
       </div>
     </section>
 
@@ -1664,6 +1664,54 @@ tscv = TimeSeriesSplit(n_splits=5)</code></pre>
       el("path", { d: "M" + C[p[0]].map(function (v, i) { return X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" L"), fill: "none", stroke: p[2], "stroke-width": j === 1 ? 2.4 : 1.6 });
     });
     [0, 20, 40, 60, 80, 100].forEach(function (v) { el("text", { x: X(v), y: 46 + 4 * (H + G) - G + 16, "text-anchor": "middle", "font-size": 11, fill: "#6B645E" }, v); });
+  }
+  ["fragmentshown", "fragmenthidden", "slidechanged"].forEach(function (e) { Reveal.on(e, function () { last = -1; draw(); }); });
+  if (Reveal.isReady()) draw(); else Reveal.on("ready", draw); draw();
+})();
+</script>
+
+<script>
+/* t20x: s2-drift stepped (visuals_5200_t20e.py) */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(svg) { return function (n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; }; }
+  function halo(a) { a["paint-order"] = "stroke"; a.stroke = "#fff"; a["stroke-width"] = 4; return a; }
+  function f(v) { return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(1); }
+  var D = {"cl": [-9.68, -11.14, 1.04, -1.37, 4.54, 1.26, 1.45, 3.42, -3.94, -0.91, 0.68, 14.66], "s01": [-9.96, -10.99, 0.18, -0.96, 5.75, 2.94, 0.59, 5.11, -6.92, -0.99, 1.1, 17.29], "s24": [-9.31, -12.16, 1.04, 1.25, 4.65, 1.61, 1.87, 2.75, -2.35, 0.96, 1.35, 11.1], "sw": {"2001": 28.3, "2024": 23.3}}, M = ["J","F","M","A","M","J","J","A","S","O","N","D"];
+  var box = document.getElementById("t20x-drift"); if (!box) return;
+  var sec = box.closest("section"), sv = box.querySelector("svg"), last = -1;
+  function panel(el, L, R, T, B, title, col) {
+    var Y = function (v) { return B - (B - T) * (v + 15) / 35; }, X = function (i) { return L + 20 + (R - L - 40) * i / 11; };
+    el("text", { x: L, y: T - 14, "font-size": 15, "font-weight": 700, fill: col }, title);
+    [-10, 0, 10, 20].forEach(function (v) { el("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: v ? "#ECE8E1" : "#3A3632", "stroke-width": v ? 1 : 1.2 });
+      el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "#6B645E" }, f(v).replace(".0", "")); });
+    M.forEach(function (m, i) { el("text", { x: X(i), y: B + 18, "text-anchor": "middle", "font-size": 12.5, fill: "#6B645E" }, m); });
+    return { X: X, Y: Y };
+  }
+  function draw() {
+    var k = sec.querySelectorAll(".fragment.t20x-drift-step.visible").length; if (k === last) return; last = k;
+    while (sv.firstChild) sv.removeChild(sv.firstChild);
+    var el = mk(sv), T = 46, B = 350;
+    el("text", { x: 14, y: (T + B) / 2, "text-anchor": "middle", "font-size": 12.5, fill: "#3A3632", transform: "rotate(-90 14 " + (T + B) / 2 + ")" }, "seasonal factor, % of trend");
+    var a = panel(el, 70, 560, T, B, "Classical: one frozen pattern, 2000\u20132026", "#2F6F8F");
+    D.cl.forEach(function (v, i) { var x = a.X(i), y0 = a.Y(0), y1 = a.Y(v);
+      el("rect", { x: x - 15, y: Math.min(y0, y1), width: 30, height: Math.abs(y1 - y0), fill: i === 11 ? "#C47B5A" : "#6B8BA4" }); });
+    el("text", halo({ x: a.X(11) - 18, y: a.Y(D.cl[11]) + 4, "text-anchor": "end", "font-size": 13, "font-weight": 700, fill: "#B0613F" }), "Dec " + f(D.cl[11]) + "%");
+    el("text", halo({ x: a.X(1), y: a.Y(D.cl[1]) + 18, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#2D2D2D" }), "Feb " + f(D.cl[1]) + "%");
+    var b = panel(el, 680, 1120, T, B, k === 0 ? "STL: the pattern may drift (next click)" : "STL: the pattern drifts", "#B0613F");
+    [["s01", 2001, "#2F6F8F", 1], ["s24", 2024, "#B0613F", 2]].forEach(function (s) {
+      if (k < s[3]) return; var v = D[s[0]];
+      el("path", { d: "M" + v.map(function (y, i) { return b.X(i).toFixed(1) + " " + b.Y(y).toFixed(1); }).join(" L"), fill: "none", stroke: s[2], "stroke-width": 2.6 });
+      v.forEach(function (y, i) { el("circle", { cx: b.X(i), cy: b.Y(y), r: 3.5, fill: s[2] }); });
+      // the swing: a bracket from the February trough to the December peak
+      var xb = b.X(11) + (s[1] === 2001 ? 16 : 34), yt = b.Y(v[11]), yb = b.Y(v[1]);
+      el("line", { x1: b.X(1), x2: xb, y1: yb, y2: yb, stroke: s[2], "stroke-width": 1, "stroke-dasharray": "3 3" });
+      el("line", { x1: xb - 6, x2: xb, y1: yt, y2: yt, stroke: s[2], "stroke-width": 2 });
+      el("line", { x1: xb, x2: xb, y1: yt, y2: yb, stroke: s[2], "stroke-width": 2 });
+      el("line", { x1: xb - 6, x2: xb, y1: yb, y2: yb, stroke: s[2], "stroke-width": 2 });
+      el("text", halo({ x: b.X(6), y: s[1] === 2001 ? T + 18 : T + 38, "text-anchor": "middle", "font-size": 13.5, "font-weight": 700, fill: s[2] }),
+        s[1] + ": Dec " + f(v[11]) + "% \u2212 Feb " + f(v[1]) + "% = " + D.sw[s[1]].toFixed(1) + "-point swing");
+    });
   }
   ["fragmentshown", "fragmenthidden", "slidechanged"].forEach(function (e) { Reveal.on(e, function () { last = -1; draw(); }); });
   if (Reveal.isReady()) draw(); else Reveal.on("ready", draw); draw();
