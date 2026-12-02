@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=0c24041e3501c33632bc1399fdbee18b">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=5572ce604c021551539431ee15a47406">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Time Series I: Trends and Decomposition</title>
@@ -455,20 +455,20 @@
       <div class="content">
         <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> How do you let the seasonal pattern drift, and keep a shock out of the trend?</p>
         <p style="font-size: 15pt; margin-bottom: 14px;">STL (Cleveland et al. 1990) fits <em>both</em> the trend and the seasonal component with locally weighted regression, so both are allowed to drift gradually.</p>
-        <pre style="background: #2d2d2d; border-radius: 8px; padding: 16px 22px; font-size: 15pt; color: #f8f8f2; overflow: hidden;"><code>stl = STL(np.log(retail), period=12, robust=True).fit()</code></pre>
+        <pre class="fragment fade-up" data-t20f="1" data-fragment-index="1" style="background: #2d2d2d; border-radius: 8px; padding: 16px 22px; font-size: 15pt; color: #f8f8f2; overflow: hidden;"><code>stl = STL(np.log(retail), period=12, robust=True).fit()</code></pre>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px;">
-          <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 16px 22px;">
+          <div class="fragment fade-up" data-t20f="1" data-fragment-index="2" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 16px 22px;">
             <p style="font-size: 15pt; font-weight: 700; color: var(--secondary-color);">Why <code>np.log</code></p>
             <p style="font-size: 14pt; margin-top: 6px;">Not decoration. STL is additive; retail sales are multiplicative. \(\log(T \cdot S \cdot R) = \log T + \log S + \log R\), so the log converts one into the other.</p>
           </div>
-          <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 16px 22px;">
+          <div class="fragment fade-up" data-t20f="1" data-fragment-index="3" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 16px 22px;">
             <p style="font-size: 15pt; font-weight: 700; color: var(--accent-color);">Why <code>robust=True</code></p>
             <p style="font-size: 14pt; margin-top: 6px;">It downweights outliers, so a catastrophic month cannot drag the trend down with it. Critical for economic data, where recessions and pandemics are not rare.</p>
           </div>
         </div>
-        <div class="mathjax_ignore tex2jax_ignore" id="t20v-stl" style="margin-top: 8px;">
+        <div class="mathjax_ignore tex2jax_ignore fragment fade-up" data-t20f="1" data-fragment-index="3" id="t20v-stl" style="margin-top: 8px;">
           <svg viewBox="0 0 1160 198" width="100%" role="img" aria-label="Log retail sales 2018 to 2021 with two STL trends: without robust the trend dips in spring 2020, with robust it holds and March to May 2020 get zero weight" style="display:block;font-family:inherit"></svg>
-          <span class="fragment t20v-stl-step" data-fragment-index="1" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span><span class="fragment t20v-stl-step" data-fragment-index="2" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span>
+          <span class="fragment t20v-stl-step" data-fragment-index="4" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span><span class="fragment t20v-stl-step" data-fragment-index="5" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span>
         </div>
       </div>
     </section>
