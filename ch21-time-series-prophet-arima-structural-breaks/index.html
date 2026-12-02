@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=ec81dfe02da94e7cb8aa6fe92c115d2e">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=94e882e4ddcec24e6a6dead66111194b">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Time Series II: Prophet, ARIMA & Structural Breaks</title>
@@ -881,15 +881,15 @@
       <h2><i class="fa-solid fa-ruler" style="color: var(--accent-color);"></i> MASE &mdash; The Economist's Scorecard</h2>
       <div class="content">
         <p style="font-size: 15pt; text-align: center; margin: 2px 0;">$$\text{MASE} = \frac{\frac{1}{h}\sum_{t=1}^{h}\left|e_t\right|}{\frac{1}{T-m}\sum_{t=m+1}^{T}\left|Y_t - Y_{t-m}\right|}$$</p>
-        <div style="background: #f8f6f3; border-left: 5px solid var(--accent-color); border-radius: 8px; padding: 15px 24px; margin-top: 10px;">
+        <div class="fragment fade-up" data-fragment-index="1" style="background: #f8f6f3; border-left: 5px solid var(--accent-color); border-radius: 8px; padding: 15px 24px; margin-top: 10px;">
           <p style="font-size: 16.5pt; line-height: 1.5;"><strong>In words:</strong> your average error, divided by the average error of the simplest defensible forecast &mdash; <em>&ldquo;predict the same value as \(m\) periods ago.&rdquo;</em> The denominator is the whole idea.</p>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 16px; font-size: 15pt;">
-          <div style="background: #f0f5f8; border-radius: 8px; padding: 14px 18px; text-align: center;"><p><strong style="color: var(--success-color);">&lt; 1</strong><br>beats naive</p></div>
-          <div style="background: #f0f5f8; border-radius: 8px; padding: 14px 18px; text-align: center;"><p><strong>= 1</strong><br>ties naive</p></div>
-          <div style="background: #f0f5f8; border-radius: 8px; padding: 14px 18px; text-align: center;"><p><strong style="color: var(--danger-color);">&gt; 1</strong><br>loses to naive</p></div>
+          <div class="fragment fade-up" data-fragment-index="2" style="background: #f0f5f8; border-radius: 8px; padding: 14px 18px; text-align: center;"><p><strong style="color: var(--success-color);">&lt; 1</strong><br>beats naive</p></div>
+          <div class="fragment fade-up" data-fragment-index="3" style="background: #f0f5f8; border-radius: 8px; padding: 14px 18px; text-align: center;"><p><strong>= 1</strong><br>ties naive</p></div>
+          <div class="fragment fade-up" data-fragment-index="4" style="background: #f0f5f8; border-radius: 8px; padding: 14px 18px; text-align: center;"><p><strong style="color: var(--danger-color);">&gt; 1</strong><br>loses to naive</p></div>
         </div>
-        <p style="font-size: 15.5pt; margin-top: 16px; line-height: 1.5;">Scale-free, defined at zero, symmetric. MASE = 0.6 means your errors are <strong>40% smaller</strong> than naive's. Standard metric of the M4 and M5 competitions &mdash; M5 alone was <strong>5,558 teams</strong> forecasting <strong>42,840</strong> Walmart series.</p>
+        <p class="fragment fade-up" data-fragment-index="5" style="font-size: 15.5pt; margin-top: 16px; line-height: 1.5;">Scale-free, defined at zero, symmetric. MASE = 0.6 means your errors are <strong>40% smaller</strong> than naive's. Standard metric of the M4 and M5 competitions &mdash; M5 alone was <strong>5,558 teams</strong> forecasting <strong>42,840</strong> Walmart series.</p>
       </div>
     </section>
 
