@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=fc987b3282984c1bd5cb9bf8153c4e47">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=26711311fe7e46d7557fc1799146ab58">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Time Series I: Trends and Decomposition</title>
@@ -496,7 +496,7 @@
             <div class="fragment fade-up" data-fragment-index="2" style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid #6B8BA4; padding: 8px 14px;"><p style="font-size: 13.5pt; margin: 0;"><strong>A normal December.</strong> Even&rsquo;s median: <strong class="mc-even">&mdash;</strong>. Ordinary month 456.9 + holidays 53.5 = 510.4 billion expected, against 511.4.</p></div>
             <div class="fragment fade-up" data-fragment-index="3" style="background: #eef5ee; border-radius: 10px; border-left: 4px solid var(--success-color); padding: 8px 14px;"><p style="font-size: 13.5pt; margin: 0;"><strong>What the decomposition says: +0.2%.</strong> The 55 billion above the trend is December being December: the seasonal part.</p></div>
           </div>
-          <p class="fragment fade-up" data-fragment-index="4" style="font-size: 16pt; font-weight: 700; color: var(--success-color); text-align: center; margin: 10px 0 0;">So the answer is C, as expected: only the residual is news.</p>
+          <p class="fragment fade-up" data-fragment-index="4" style="font-size: 16pt; font-weight: 700; color: var(--success-color); text-align: center; margin: 10px 0 0;">So was December 2019 a good month? As expected: only the residual is news.</p>
           <p class="mc-wait" style="font-size: 12pt; color: var(--muted-color); margin: 4px 0 0; text-align: center;"></p>
           <p class="mc-demo" style="font-size: 13pt; font-weight: 700; color: var(--danger-color); margin: 2px 0 0; text-align: center;"></p>
           <p style="font-size: 11pt; color: var(--muted-color); margin: 2px 0 0; text-align: center;">The +0.2% is STL&rsquo;s residual for December 2019 (FRED RSXFSN, 2000&ndash;2026, robust STL): a model&rsquo;s reading, not a fact about the month.</p>
@@ -759,14 +759,22 @@
       </div>
     </section>
 
-    <section id="s3-adf" style="padding: 32px 55px;">
+    <section>
+<section id="s3-adf" style="padding: 32px 55px;">
       <h2>ADF &mdash; Testing for a Unit Root</h2>
       <div class="content">
         <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> How do you test for a unit root?</p>
         <div style="background: #f0f5f8; border-radius: 10px; border-left: 4px solid var(--secondary-color); padding: 10px 20px;"><p style="font-size: 15pt; margin: 0;"><strong>Unit root:</strong> in \(Y_t = \rho\, Y_{t-1} + \varepsilon_t\), the weight on yesterday is exactly \(\rho = 1\): the random walk from the last page, where a shock <em>never fades</em>. With \(\rho &lt; 1\) (say 0.8) each shock fades and the series comes back to its level.</p><p style="font-size: 13.5pt; margin: 4px 0 0; color: var(--muted-color);">Subtract \(Y_{t-1}\) from both sides: \(\Delta Y_t = (\rho - 1)\,Y_{t-1} + \varepsilon_t\). So ADF&rsquo;s \(\gamma\) below is \(\rho - 1\): \(\gamma = 0\) means a unit root.</p></div>
-        <div style="display: grid; grid-template-columns: 1fr 520px; gap: 10px; align-items: center;"><p class="fragment" data-fragment-index="1" style="text-align: center; font-size: 17pt; margin: 2px 0;">$$\Delta Y_t = \alpha + \beta t + \gamma Y_{t-1} + \sum_{j=1}^{p}\delta_j \Delta Y_{t-j} + \varepsilon_t$$</p>
-          <div class="mathjax_ignore tex2jax_ignore fragment" data-fragment-index="3" id="t20v-adf"><svg viewBox="0 0 520 116" width="100%" role="img" aria-label="ADF statistic number line with the 5 percent critical value at minus 2.88: GDP levels at 1.045 do not reject; the first difference at minus 14.26 rejects" style="display:block;font-family:inherit"></svg><span class="fragment t20v-adf-step" data-fragment-index="4" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span><span class="fragment t20v-adf-step" data-fragment-index="5" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span></div></div>
-        <div class="fragment" data-fragment-index="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 4px;">
+        <p style="text-align: center; font-size: 19pt; margin: 6px 0 4px;">$$\color{#2D2D2D}{\Delta Y_t} = \color{#2F6F8F}{\alpha} + \color{#4E7F52}{\beta t} + \color{#B0613F}{\gamma Y_{t-1}} + \color{#7A5C99}{\sum_{j=1}^{p}\delta_j \Delta Y_{t-j}} + \color{#6B645E}{\varepsilon_t}$$</p>
+        <div><div class="fragment fade-up" data-fragment-index="1" style="display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 14px; padding: 3px 12px; border-left: 4px solid #2D2D2D; border-radius: 6px; margin: 0 0 5px;"><p style="font-size: 15pt; margin: 0; text-align: center;">\(\color{#2D2D2D}{\Delta Y_t}\)</p><p style="font-size: 14pt; margin: 0;"><strong style="color: #2D2D2D;">The change this period, \(Y_t - Y_{t-1}\).</strong> What the regression explains.</p></div><div class="fragment fade-up" data-fragment-index="2" style="display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 14px; padding: 3px 12px; border-left: 4px solid #2F6F8F; border-radius: 6px; margin: 0 0 5px;"><p style="font-size: 15pt; margin: 0; text-align: center;">\(\color{#2F6F8F}{\alpha}\)</p><p style="font-size: 14pt; margin: 0;"><strong style="color: #2F6F8F;">A constant, the drift.</strong> The average change per period.</p></div><div class="fragment fade-up" data-fragment-index="3" style="display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 14px; padding: 3px 12px; border-left: 4px solid #4E7F52; border-radius: 6px; margin: 0 0 5px;"><p style="font-size: 15pt; margin: 0; text-align: center;">\(\color{#4E7F52}{\beta t}\)</p><p style="font-size: 14pt; margin: 0;"><strong style="color: #4E7F52;">A time trend.</strong> For a series that climbs along a line. Leave it out (\(\beta = 0\)) when there is no trend.</p></div><div class="fragment fade-up" data-fragment-index="4" style="background: #fdf0ea; display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 14px; padding: 3px 12px; border-left: 4px solid #B0613F; border-radius: 6px; margin: 0 0 5px;"><p style="font-size: 15pt; margin: 0; text-align: center;">\(\color{#B0613F}{\gamma Y_{t-1}}\)</p><p style="font-size: 14pt; margin: 0;"><strong style="color: #B0613F;">Yesterday&rsquo;s level: the test.</strong> \(\gamma = \rho - 1\). Is a high level followed by a fall? Then \(\gamma &lt; 0\).</p></div><div class="fragment fade-up" data-fragment-index="5" style="display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 14px; padding: 3px 12px; border-left: 4px solid #7A5C99; border-radius: 6px; margin: 0 0 5px;"><p style="font-size: 15pt; margin: 0; text-align: center;">\(\color{#7A5C99}{\sum_{j=1}^{p}\delta_j \Delta Y_{t-j}}\)</p><p style="font-size: 14pt; margin: 0;"><strong style="color: #7A5C99;">The last \(p\) changes.</strong> There only to soak up autocorrelation; <code>statsmodels</code> picks \(p\).</p></div><div class="fragment fade-up" data-fragment-index="6" style="display: grid; grid-template-columns: 250px 1fr; align-items: center; gap: 14px; padding: 3px 12px; border-left: 4px solid #6B645E; border-radius: 6px; margin: 0 0 5px;"><p style="font-size: 15pt; margin: 0; text-align: center;">\(\color{#6B645E}{\varepsilon_t}\)</p><p style="font-size: 14pt; margin: 0;"><strong style="color: #6B645E;">The shock.</strong> What is left over.</p></div></div>
+      </div>
+    </section>
+
+<section id="s3-adf-read" style="padding: 32px 55px;">
+      <h2>ADF &mdash; Reading the Result</h2>
+      <div class="content">
+        <p style="font-size: 14pt; color: var(--secondary-color); margin: 0 0 8px;"><i class="fa-solid fa-circle-question"></i> What does the test decide, and what did GDP say?</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 4px;">
           <div style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 10px 20px;">
             <p style="font-size: 15pt; margin: 0;"><strong>\(H_0: \gamma = 0\)</strong><br><span style="color: var(--muted-color);">unit root &rarr; non-stationary</span></p>
           </div>
@@ -774,14 +782,18 @@
             <p style="font-size: 15pt; margin: 0;"><strong>\(H_1: \gamma &lt; 0\)</strong><br><span style="color: var(--muted-color);">mean-reverting &rarr; stationary</span></p>
           </div>
         </div>
-        <div class="fragment" data-fragment-index="2" style="background: #f8f6f3; border-radius: 10px; padding: 10px 20px; margin-top: 10px;">
+        <div style="display: grid; grid-template-columns: 1fr 520px; gap: 16px; align-items: center; margin-top: 10px;">
+          <div><div class="fragment" data-fragment-index="1" style="background: #f8f6f3; border-radius: 10px; padding: 10px 20px; margin-top: 0;">
           <p style="font-size: 15pt; margin: 0;"><strong>Reading:</strong> if \(\gamma &lt; 0\), a high value today pulls tomorrow <em>down</em> &mdash; there is a level to come back to. Reject the null and you have evidence of stationarity. The lagged differences are there only to soak up autocorrelation.</p>
         </div>
-        <div class="fragment" data-fragment-index="3" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 10px 20px; margin-top: 10px;">
+          <div class="fragment" data-fragment-index="2" style="background: #fdf0ea; border-radius: 10px; border-left: 4px solid var(--danger-color); padding: 10px 20px; margin-top: 10px;">
           <p style="font-size: 15pt; margin: 0;"><strong>Watch out:</strong> the statistic does <em>not</em> follow a \(t\)-distribution. Compare against Dickey-Fuller critical values &mdash; <code>statsmodels</code> reports them for you, so read them rather than eyeballing 1.96.</p>
+        </div></div>
+          <div class="mathjax_ignore tex2jax_ignore fragment" data-fragment-index="3" id="t20v-adf"><svg viewBox="0 0 520 116" width="100%" role="img" aria-label="ADF statistic number line with the 5 percent critical value at minus 2.88: GDP levels at 1.045 do not reject; the first difference at minus 14.26 rejects" style="display:block;font-family:inherit"></svg><span class="fragment t20v-adf-step" data-fragment-index="4" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span><span class="fragment t20v-adf-step" data-fragment-index="5" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span></div>
         </div>
       </div>
     </section>
+</section>
 
     <section id="s3-kpss" style="padding: 34px 60px;">
       <h2>KPSS &mdash; and Why You Run Both</h2>
