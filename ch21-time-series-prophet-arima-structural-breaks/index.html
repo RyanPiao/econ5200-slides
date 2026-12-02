@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=24dfd876571f33724feeb57951e52e20">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=2823e1650ad5ce346f6b5e1a427a0b69">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Time Series II: Prophet, ARIMA & Structural Breaks</title>
@@ -477,10 +477,11 @@
               <p style="font-size: 13.5pt; margin-top: 6px;">month missing</p>
             </div>
           </div>
-          <div class="fragment fade-up" style="background: #f8f6f3; border-left: 5px solid var(--danger-color); border-radius: 8px; padding: 18px 24px; margin-top: 20px;">
+          <div class="fragment fade-up" data-fragment-index="1" style="background: #f8f6f3; border-left: 5px solid var(--danger-color); border-radius: 8px; padding: 18px 24px; margin-top: 20px;">
             <p style="font-size: 16.5pt; line-height: 1.55;"><strong>October 2025 does not exist in this series.</strong> BLS never published it. That is a real hole in an official statistic, not a bug in your code &mdash; but <code>pmdarima</code> will refuse a series containing <code>NaN</code>, so you must decide what to do with it <em>explicitly</em>. Lab 21 fills it on the line between September and November, and says so.</p>
           </div>
           <p style="font-size: 15pt; color: var(--muted-color); margin-top: 14px; font-style: italic;">Log CPI runs 4.848 to 5.811. First-differencing it gives approximate monthly inflation.</p>
+          <div class="mathjax_ignore tex2jax_ignore" id="t21v-data" style="margin-top: 4px;"><svg viewBox="0 0 1160 170" width="100%" role="img" aria-label="Log CPI from 1990 to 2026, and the months August to December 2025 with October missing; after the click, Lab 21's fill halfway between September and November" style="display:block;font-family:inherit"></svg><span class="fragment t21v-data-step" data-fragment-index="1" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></span></div>
         </div>
       </section>
 
@@ -515,9 +516,10 @@
             <p style="font-size: 14pt; margin-top: 8px;">AIC</p>
           </div>
         </div>
-        <div class="fragment fade-up" style="background: #f8f6f3; border-left: 5px solid var(--danger-color); border-radius: 8px; padding: 18px 24px; margin-top: 20px;">
+        <div class="fragment fade-up" data-fragment-index="1" style="background: #f8f6f3; border-left: 5px solid var(--danger-color); border-radius: 8px; padding: 18px 24px; margin-top: 20px;">
           <p style="font-size: 16.5pt; line-height: 1.55;">It picked <strong>\(p = 0\)</strong>. Two MA terms captured the persistence better than any AR term did &mdash; on a series whose lag-1 autocorrelation is 0.46. That is not what the plot makes you expect.</p>
         </div>
+        <div class="mathjax_ignore tex2jax_ignore fragment fade-up" data-fragment-index="1" id="t21v-aic" style="margin-top: 0;"><svg viewBox="0 0 1160 196" width="100%" role="img" aria-label="AIC of every model auto_arima tried: ARIMA(0,1,2) lowest at minus 3821.21, four others within 3 points, AR orders included" style="display:block;font-family:inherit"></svg></div>
       </div>
     </section>
 
@@ -1290,6 +1292,74 @@
   ["fragmentshown", "fragmenthidden", "slidechanged"].forEach(function (e) { Reveal.on(e, function () { last = -1; draw(); }); });
   if (Reveal.isReady()) draw(); else Reveal.on("ready", draw);
   draw();
+})();
+</script>
+
+<script>
+/* t21v: Topic 21 route pictures (visuals_5200_t21.py) */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(svg) { return function (n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; }; }
+  function clear(sv) { while (sv.firstChild) sv.removeChild(sv.firstChild); return mk(sv); }
+  function halo(a) { a["paint-order"] = "stroke"; a.stroke = "#fff"; a["stroke-width"] = 4; return a; }
+  var V = {"log_cpi": [4.8481, 4.852, 4.8567, 4.859, 4.8606, 4.8668, 4.8714, 4.8798, 4.8866, 4.8934, 4.8956, 4.8993, 4.9031, 4.9038, 4.9038, 4.906, 4.9097, 4.9127, 4.9141, 4.9171, 4.92, 4.9214, 4.9258, 4.9287, 4.9294, 4.9316, 4.9352, 4.9373, 4.9395, 4.9424, 4.9452, 4.9473, 4.9495, 4.9537, 4.9565, 4.9579, 4.9614, 4.9635, 4.9649, 4.9684, 4.9712, 4.9719, 4.9733, 4.9754, 4.9767, 4.9809, 4.9836, 4.9857, 4.9857, 4.9884, 4.9911, 4.9918, 4.9938, 4.9965, 4.9999, 5.0039, 5.006, 5.0066, 5.0093, 5.0113, 5.014, 5.0166, 5.0186, 5.0226, 5.0245, 5.0265, 5.0278, 5.0298, 5.0311, 5.0337, 5.035, 5.0363, 5.0415, 5.0434, 5.0466, 5.0505, 5.0524, 5.0543, 5.0562, 5.0575, 5.0607, 5.0639, 5.067, 5.0695, 5.0714, 5.0733, 5.0739, 5.0745, 5.0745, 5.0764, 5.0777, 5.0802, 5.0826, 5.0845, 5.0857, 5.0864, 5.0876, 5.0876, 5.0876, 5.0888, 5.0913, 5.0925, 5.095, 5.0962, 5.0968, 5.0993, 5.1005, 5.1023, 5.1041, 5.1041, 5.1047, 5.1114, 5.112, 5.112, 5.1162, 5.1186, 5.1228, 5.1246, 5.1263, 5.1287, 5.1317, 5.1358, 5.1417, 5.1411, 5.1428, 5.1487, 5.1516, 5.1516, 5.1568, 5.1585, 5.1602, 5.1625, 5.1682, 5.1705, 5.1711, 5.1728, 5.1778, 5.1801, 5.1784, 5.1784, 5.1823, 5.1795, 5.179, 5.1784, 5.1801, 5.1818, 5.1846, 5.1891, 5.1902, 5.1907, 5.193, 5.1957, 5.1974, 5.1996, 5.2013, 5.2029, 5.2073, 5.2128, 5.2144, 5.2106, 5.2089, 5.21, 5.2133, 5.2176, 5.2209, 5.2198, 5.2204, 5.2231, 5.2274, 5.2295, 5.2316, 5.2332, 5.2375, 5.2412, 5.2423, 5.2428, 5.246, 5.2512, 5.2559, 5.2559, 5.2554, 5.2596, 5.2632, 5.2663, 5.2658, 5.2663, 5.2725, 5.2786, 5.2923, 5.2938, 5.2888, 5.2888, 5.2948, 5.2953, 5.2968, 5.3018, 5.3048, 5.3073, 5.3127, 5.3171, 5.3122, 5.3078, 5.3083, 5.3137, 5.3154, 5.3192, 5.3244, 5.3274, 5.3315, 5.3338, 5.3356, 5.3359, 5.3402, 5.3432, 5.3511, 5.354, 5.3574, 5.3598, 5.3634, 5.3657, 5.3716, 5.382, 5.3891, 5.3877, 5.3885, 5.3799, 5.362, 5.3537, 5.3563, 5.3599, 5.3589, 5.3599, 5.3614, 5.3697, 5.3694, 5.3727, 5.3746, 5.3776, 5.381, 5.3815, 5.3821, 5.3812, 5.3815, 5.3818, 5.3812, 5.3808, 5.3827, 5.3841, 5.3858, 5.3892, 5.3918, 5.3958, 5.399, 5.4022, 5.4074, 5.4121, 5.4152, 5.4152, 5.4179, 5.421, 5.4232, 5.4238, 5.4257, 5.4259, 5.4287, 5.4308, 5.4329, 5.4345, 5.4325, 5.4316, 5.4319, 5.4377, 5.4425, 5.4452, 5.4435, 5.4434, 5.4454, 5.4508, 5.448, 5.4459, 5.4463, 5.4487, 5.4506, 5.453, 5.4534, 5.4539, 5.4557, 5.4584, 5.4608, 5.4619, 5.464, 5.4658, 5.4677, 5.469, 5.4702, 5.47, 5.4701, 5.4699, 5.468, 5.4649, 5.4585, 5.461, 5.4637, 5.4648, 5.4681, 5.4708, 5.4724, 5.4724, 5.4702, 5.4711, 5.4723, 5.4713, 5.4708, 5.4695, 5.4726, 5.4764, 5.4788, 5.4816, 5.4811, 5.4829, 5.4855, 5.4879, 5.489, 5.4916, 5.4956, 5.4972, 5.4967, 5.498, 5.4972, 5.4978, 5.4982, 5.502, 5.5071, 5.5079, 5.5105, 5.5126, 5.5169, 5.5196, 5.5198, 5.5224, 5.5246, 5.5255, 5.5263, 5.5281, 5.5302, 5.5325, 5.5318, 5.5325, 5.5317, 5.5346, 5.5384, 5.5422, 5.5424, 5.5421, 5.5444, 5.5453, 5.5469, 5.5497, 5.5525, 5.5554, 5.5573, 5.5578, 5.5533, 5.5453, 5.5444, 5.5492, 5.5543, 5.558, 5.5607, 5.5619, 5.5642, 5.5685, 5.571, 5.5744, 5.5796, 5.5858, 5.5924, 5.6008, 5.6054, 5.6083, 5.6128, 5.6224, 5.6309, 5.6378, 5.6438, 5.6507, 5.6618, 5.6649, 5.6743, 5.6868, 5.6867, 5.6873, 5.6915, 5.6971, 5.6997, 5.6999, 5.7052, 5.7086, 5.7098, 5.7132, 5.7148, 5.7171, 5.719, 5.7239, 5.7277, 5.7291, 5.7306, 5.7325, 5.7356, 5.7397, 5.7441, 5.7463, 5.7468, 5.7463, 5.748, 5.7496, 5.7517, 5.7546, 5.7574, 5.7608, 5.7651, 5.7673, 5.7676, 5.7693, 5.7703, 5.7728, 5.7751, 5.7786, 5.7815, null, 5.784, 5.787, 5.7887, 5.7914, 5.8, 5.8064, 5.8111, 5.8068, 5.8076], "around": [["2025-08", 323.291], ["2025-09", 324.245], ["2025-10", null], ["2025-11", 325.063], ["2025-12", 326.031]], "fill": 324.654};
+  var TRIED = [{"p": 0, "q": 2, "drift": true, "aic": -3821.21}, {"p": 1, "q": 2, "drift": true, "aic": -3819.035}, {"p": 1, "q": 1, "drift": true, "aic": -3818.828}, {"p": 2, "q": 1, "drift": true, "aic": -3818.734}, {"p": 0, "q": 1, "drift": true, "aic": -3818.248}, {"p": 0, "q": 3, "drift": true, "aic": -3817.253}, {"p": 2, "q": 2, "drift": true, "aic": -3816.614}, {"p": 1, "q": 3, "drift": true, "aic": -3815.932}, {"p": 1, "q": 0, "drift": true, "aic": -3810.044}], OFF = [{"p": 0, "q": 2, "drift": false, "aic": -3727.729}, {"p": 0, "q": 0, "drift": true, "aic": -3711.349}, {"p": 0, "q": 0, "drift": false, "aic": -3509.227}];
+  // ---- the-data
+  var db = document.getElementById("t21v-data");
+  if (db) {
+    var sec = db.closest("section"), sv = db.querySelector("svg"), last = -1;
+    function draw() {
+      var k = sec.querySelectorAll(".fragment.t21v-data-step.visible").length; if (k === last) return; last = k;
+      var el = clear(sv), c = V.log_cpi, n = c.length, L = 58, R = 720, T = 26, B = 140;
+      var X = function (i) { return L + (R - L) * i / (n - 1); }, Y = function (v) { return B - (B - T) * (v - 4.8) / (5.85 - 4.8); };
+      el("text", { x: 0, y: 14, "font-size": 13.5, "font-weight": 700, fill: "#2D2D2D" }, "log CPI, 1990\u20132026");
+      [4.9, 5.3, 5.7].forEach(function (v) { el("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: "#ECE8E1" }); el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "#6B645E" }, v.toFixed(1)); });
+      [1990, 2000, 2010, 2020].forEach(function (yr) { var i = (yr - 1990) * 12; el("text", { x: X(i), y: B + 18, "text-anchor": "middle", "font-size": 12, fill: "#6B645E" }, yr); });
+      var segs = [], cur = [];
+      c.forEach(function (v, i) { if (v === null) { if (cur.length) segs.push(cur); cur = []; } else cur.push(X(i).toFixed(1) + " " + Y(v).toFixed(1)); }); if (cur.length) segs.push(cur);
+      segs.forEach(function (p) { el("path", { d: "M" + p.join(" L"), fill: "none", stroke: "#2F6F8F", "stroke-width": 2 }); });
+      var io = c.indexOf(null); el("rect", { x: X(io) - 6, y: T, width: 12, height: B - T, fill: "#A85C5C", "fill-opacity": 0.15 });
+      el("line", { x1: X(io) + 6, y1: T + 18, x2: 800, y2: (T + B) / 2, stroke: "#A85C5C", "stroke-width": 1, "stroke-dasharray": "3 3" });
+      // the close-up: five months of the CPI index around the hole
+      var a = V.around, L2 = 800, R2 = 1150, X2 = function (i) { return L2 + 20 + (R2 - L2 - 40) * i / 4; };
+      var Y2 = function (v) { return B - (B - T - 10) * (v - 323) / (326.4 - 323); };
+      el("text", { x: L2, y: 14, "font-size": 13.5, "font-weight": 700, fill: "#2D2D2D" }, "CPI index, Aug\u2013Dec 2025");
+      el("rect", { x: L2, y: T, width: R2 - L2, height: B - T, fill: "none", stroke: "#D8D2C8", rx: 6 });
+      var pts = a.map(function (d, i) { return d[1] === null ? null : [X2(i), Y2(d[1])]; });
+      el("path", { d: "M" + pts[0].join(" ") + " L" + pts[1].join(" ") + " M" + pts[3].join(" ") + " L" + pts[4].join(" "), fill: "none", stroke: "#2F6F8F", "stroke-width": 2 });
+      a.forEach(function (d, i) {
+        el("text", { x: X2(i), y: B + 18, "text-anchor": "middle", "font-size": 12, fill: d[1] === null ? "#A85C5C" : "#6B645E", "font-weight": d[1] === null ? 700 : 400 }, ["Aug", "Sep", "Oct", "Nov", "Dec"][i]);
+        if (d[1] !== null) el("circle", { cx: X2(i), cy: Y2(d[1]), r: 5, fill: "#2F6F8F" });
+      });
+      if (k === 0) {
+        el("circle", { cx: X2(2), cy: Y2(V.fill), r: 7, fill: "#fff", stroke: "#A85C5C", "stroke-width": 2, "stroke-dasharray": "3 2" });
+        el("text", halo({ x: X2(2), y: Y2(V.fill) - 16, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "#A85C5C" }), "never published");
+      } else {
+        el("path", { d: "M" + pts[1].join(" ") + " L" + X2(2) + " " + Y2(V.fill) + " L" + pts[3].join(" "), fill: "none", stroke: "#A85C5C", "stroke-width": 2, "stroke-dasharray": "5 3" });
+        el("circle", { cx: X2(2), cy: Y2(V.fill), r: 6, fill: "#A85C5C" });
+        el("text", halo({ x: X2(2), y: Y2(V.fill) - 14, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "#A85C5C" }), "Lab 21: on the line");
+      }
+    }
+    ["fragmentshown", "fragmenthidden", "slidechanged"].forEach(function (e) { Reveal.on(e, function () { last = -1; draw(); }); });
+    if (Reveal.isReady()) draw(); else Reveal.on("ready", draw); draw();
+  }
+  // ---- auto-arima-result (static; the whole picture is the slide's click 1)
+  var ab = document.getElementById("t21v-aic");
+  if (ab) {
+    var el = mk(ab.querySelector("svg")), best = TRIED[0].aic, L = 70, W = 118, B = 150, T = 40, S = (B - T) / 12;
+    var Y = function (g) { return B - g * S; };
+    el("text", { x: 0, y: 14, "font-size": 13.5, "font-weight": 700, fill: "#2D2D2D" }, "Every model the stepwise search fitted: AIC points worse than the best (lower is better)");
+    el("rect", { x: L - 10, y: Y(3), width: TRIED.length * W + 4, height: B - Y(3), fill: "#C47B5A", "fill-opacity": 0.1 });
+    [0, 5, 10].forEach(function (g) { el("line", { x1: L - 10, x2: L + TRIED.length * W - 6, y1: Y(g), y2: Y(g), stroke: g ? "#ECE8E1" : "#8C8580" }); el("text", { x: L - 16, y: Y(g) + 4, "text-anchor": "end", "font-size": 12, fill: "#6B645E" }, g ? "+" + g : "0"); });
+    TRIED.forEach(function (t, i) {
+      var x = L + i * W, g = t.aic - best, top = i === 0, col = top ? "#B0613F" : (t.p > 0 ? "#2F6F8F" : "#8C8580");
+      if (top) el("circle", { cx: x + (W - 16) / 2, cy: B, r: 7, fill: col });
+      else el("rect", { x: x, y: Y(g), width: W - 16, height: B - Y(g), rx: 3, fill: col, "fill-opacity": 0.8 });
+      el("text", halo({ x: x + (W - 16) / 2, y: (top ? B - 12 : Y(g) - 6), "text-anchor": "middle", "font-size": 12, "font-weight": top ? 700 : 400, fill: top ? col : "#3A3632" }), top ? "best −" + Math.abs(best).toFixed(2) : "+" + g.toFixed(2));
+      el("text", { x: x + (W - 16) / 2, y: B + 18, "text-anchor": "middle", "font-size": 12, "font-weight": top ? 700 : 400, fill: top ? col : "#3A3632" }, "(" + t.p + ", 1, " + t.q + ")");
+    });
+    el("text", { x: 0, y: B + 40, "font-size": 11.5, fill: "#6B645E" }, "bars: ARIMA(p, 1, q) with drift · shaded = within 3 points of the best · blue = has AR terms · off the scale: " + OFF.map(function (t) { return "(" + t.p + ", 1, " + t.q + ") " + (t.drift ? "with" : "without") + " drift −" + Math.abs(t.aic).toFixed(1); }).join("; "));
+  }
 })();
 </script>
 <script>
