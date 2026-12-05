@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=95ecd1358ade04a01bf8dfbbea69e71b">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=dd64b4dfdc7f539d801931b3fdd3a4d9">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NLP for Economists: Text as Data</title>
@@ -306,12 +306,12 @@
           <div>
             <div class="stat-highlight" style="margin-bottom: 10px;">
               <p class="number" style="font-size: 52pt; color: var(--danger-color);">73.8%</p>
-              <p class="label">of Harvard GI "negative" words are NOT negative in financial text</p>
+              <p class="label">of Harvard GI "negative" word counts in 10-Ks come from words that are NOT negative in financial text</p>
             </div>
             <p class="fragment fade-up" style="font-size: 14pt;">Loughran & McDonald (2011) tested on <strong>50,115 firm-year 10-K filings</strong>. General-purpose sentiment is useless for economic text.</p>
             <div class="fragment fade-up" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
               <span style="background: #fee2e2; padding: 4px 10px; border-radius: 4px; font-size: 12pt;">"tax" &ne; negative</span>
-              <span style="background: #fee2e2; padding: 4px 10px; border-radius: 4px; font-size: 12pt;">"capital" &ne; positive</span>
+              <span style="background: #fee2e2; padding: 4px 10px; border-radius: 4px; font-size: 12pt;">"capital" &ne; negative</span>
               <span style="background: #fee2e2; padding: 4px 10px; border-radius: 4px; font-size: 12pt;">"foreign" &ne; negative</span>
               <span style="background: #fee2e2; padding: 4px 10px; border-radius: 4px; font-size: 12pt;">"liability" &ne; negative</span>
             </div>
@@ -582,7 +582,7 @@
           </div>
           <div class="fragment fade-up" style="display: grid; grid-template-columns: 40px 1fr; align-items: start; gap: 10px;">
             <p style="font-size: 20pt; color: var(--secondary-color);">3</p>
-            <p style="font-size: 16pt;"><strong>Domain-specific lexicons are essential.</strong> The Harvard GI misclassifies ~73.8% of "negative" financial words. Always use Loughran-McDonald for economic text.</p>
+            <p style="font-size: 16pt;"><strong>Domain-specific lexicons are essential.</strong> About 73.8% of the Harvard GI's "negative" word counts in 10-Ks come from words that are not negative there. Always use Loughran-McDonald for economic text.</p>
           </div>
           <div class="fragment fade-up" style="display: grid; grid-template-columns: 40px 1fr; align-items: start; gap: 10px;">
             <p style="font-size: 20pt; color: var(--secondary-color);">4</p>

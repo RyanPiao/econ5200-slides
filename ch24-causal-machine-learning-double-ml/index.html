@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=9e5cd46b1c64a6669f426335865da822">
+<meta name="deck-build" content="public; speaker notes removed by strip_notes.py; out=310b48e7660eb710857997fab03e31db">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Causal ML: Double Machine Learning</title>
@@ -63,7 +63,7 @@
           <p>You have powerful prediction tools: Random Forests, LASSO, cross-validation.</p>
           <p class="fragment">Why not include the treatment \(D_i\) alongside controls \(\mathbf{X}_i\) in a LASSO and read off \(\hat{\theta}\)?</p>
           <p class="fragment" style="color:#e74c3c; font-weight:600;">This is one of the most common mistakes in applied data science.</p>
-          <p class="fragment"><strong>Why it matters:</strong> this bias does not shrink with more data, so a big dataset gives a precise wrong answer.</p>
+          <p class="fragment"><strong>Why it matters:</strong> the bias shrinks as \(n\) grows, but so does the standard error, so a big dataset can still give a precise wrong answer: in Lab 24's design, 4.6 standard errors off at \(n\) = 1,000 and 2.9 at 16,000.</p>
         </div>
       </section>
 
@@ -85,7 +85,7 @@
         <div style="font-size:14pt; text-align:left; max-width:85%; margin:auto;">
           <p>\[\hat{\theta}_{\text{LASSO}} = \arg\min_{\theta,\beta}\left\{\sum(Y_i - \theta D_i - \mathbf{X}_i'\beta)^2 + \lambda\|\beta\|_1\right\}\]</p>
           <p class="fragment">The penalty \(\lambda\|\beta\|_1\) shrinks control coefficients &rarr; <strong>under-controls for confounders</strong>.</p>
-          <p class="fragment">Omitted confounding leaks into \(\hat{\theta}\) &rarr; <strong>first-order bias that persists as \(n \to \infty\)</strong>.</p>
+          <p class="fragment">Omitted confounding leaks into \(\hat{\theta}\) &rarr; <strong>first-order bias</strong>: more data shrinks it, but the standard error shrinks too, so the interval keeps missing the truth.</p>
         </div>
         <img src="figures/figure_001_regularization_bias.png" alt="Histograms of 200 simulated estimates (n = 1,000, p = 250, true effect 5.00): naive LASSO centred at 6.08, above the truth in every run; DML centred at 5.23, much closer" style="max-height:220px; margin-top:10px;" class="fragment">
       </section>
@@ -105,7 +105,7 @@
       <section id="poll-1-results" data-poll-results="ch24-econ5200-poll1">
         <h2>Poll Results</h2>
         <div class="poll-results-chart" data-poll-id="ch24-econ5200-poll1" style="display:flex; align-items:flex-end; justify-content:center; gap:30px; height:250px; margin-top:30px;"></div>
-        <p style="font-size:15pt; margin-top:30px;" class="fragment"><strong>Answer: C.</strong> LASSO shrinks the controls, so confounders are under-controlled and leak bias into \(\hat{\theta}\), in the confounding's direction. This is <em>first-order</em> bias: more data doesn't fix it.</p>
+        <p style="font-size:15pt; margin-top:30px;" class="fragment"><strong>Answer: C.</strong> LASSO shrinks the controls, so confounders are under-controlled and leak bias into \(\hat{\theta}\), in the confounding's direction. This is <em>first-order</em> bias: more data shrinks it, but the standard error shrinks too, so the interval keeps missing the truth.</p>
       </section>
 
       <section id="discussion-1">
@@ -146,7 +146,7 @@
         <h2>Neyman Orthogonality</h2>
         <div style="font-size:14pt; text-align:left; max-width:85%; margin:auto;">
           <p>Small errors in \(\hat{g}\) and \(\hat{m}\) get <strong>multiplied together</strong> before affecting \(\hat{\theta}\).</p>
-          <p class="fragment">If nuisance errors are \(O(n^{-1/4})\), their product is \(O(n^{-1/2})\) &mdash; negligible relative to sampling noise.</p>
+          <p class="fragment">If nuisance errors shrink faster than \(n^{-1/4}\), their product shrinks faster than \(n^{-1/2}\) &mdash; negligible relative to sampling noise.</p>
           <p class="fragment" style="font-weight:600;">Result: DML achieves \(\sqrt{n}\) consistency &mdash; same rate as OLS.</p>
           <p class="fragment" style="color:#666; font-size:13pt;"><em>5200 detail:</em> Score function \(\psi = \tilde{D}_i(\tilde{Y}_i - \theta\tilde{D}_i)\) satisfies \(\partial_\eta E[\psi] = 0\) at the truth.</p>
         </div>
@@ -330,7 +330,7 @@
       <section id="takeaways">
         <h2><i class="fas fa-star"></i> Key Takeaways</h2>
         <ol style="font-size:14pt; line-height:2; max-width:85%; margin:auto; text-align:left;">
-          <li class="fragment"><strong>Naive ML fails for causation</strong> &mdash; regularization bias persists even with infinite data</li>
+          <li class="fragment"><strong>Naive ML fails for causation</strong> &mdash; regularization bias shrinks with more data, but a big sample alone does not bring the interval back over the truth</li>
           <li class="fragment"><strong>DML separates prediction from causation</strong> &mdash; ML handles confounders, orthogonality protects \(\hat{\theta}\)</li>
           <li class="fragment"><strong>Cross-fitting = CV for causal inference</strong> &mdash; same K-fold logic, different objective</li>
           <li class="fragment"><strong>ATE can hide heterogeneity</strong> &mdash; 401(k) effects: \$3,400&ndash;\$7,000 (Q1&ndash;Q3), \$19,200 (Q4)</li>
